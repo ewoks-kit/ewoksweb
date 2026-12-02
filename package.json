@@ -7,8 +7,9 @@
   "license": "MIT",
   "engines": {
     "node": "24.x",
-    "pnpm": "10.x"
+    "pnpm": "12.x"
   },
+  "packageManager": "pnpm@12.26.0",
   "type": "module",
   "scripts": {
     "start": "vite",
@@ -25,6 +26,8 @@
     "cypress:run": "cypress run --e2e"
   },
   "dependencies": {
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
     "@microlink/react-json-view": "1.31.20",
     "@mui/icons-material": "9.1.0",
     "@mui/material": "9.1.0",
@@ -66,12 +69,5 @@
     "vite": "8.0.16",
     "wait-on": "9.0.10",
     "web-worker": "1.5.0"
-  },
-  "pnpm": {
-    "peerDependencyRules": {
-      "ignoreMissing": [
-        "storybook"
-      ]
-    }
   }
 }
