@@ -6,6 +6,7 @@ import type { WorkflowDescription } from '../types';
 import ConfirmDialog from './ConfirmDialog';
 import useQuickOpenStore from './useQuickOpenStore';
 import WorkflowDropdown from './WorkflowDropdown';
+import { type WorkflowOption } from './models';
 
 export default function QuickOpen() {
   const [workflowId, setWorkflowId] = useState('');
@@ -14,7 +15,7 @@ export default function QuickOpen() {
 
   const [, setQueryParams] = useSearchParams();
 
-  async function setInputValue(workflowDetails: WorkflowDescription) {
+  async function setInputValue(workflowDetails: WorkflowOption) {
     if (workflowDetails.id) {
       setWorkflowId(workflowDetails.id);
       getFromServer(workflowDetails.id);
