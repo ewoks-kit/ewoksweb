@@ -2,10 +2,11 @@
 engineStrict: true
 
 # Use whichever pnpm version is available in the environment
-managePackageManagerVersions: false
+pmOnFail: ignore
 
-# Manage peer dependencies explicitly
+# Manage peer dependencies explicitly and predictibly
 strictPeerDependencies: true
+autoInstallPeers: false
 
 # Fail install if any dependency has unreviewed build scripts
 strictDepBuilds: true
@@ -13,8 +14,19 @@ onlyBuiltDependencies:
   - 'cypress'
   - 'esbuild'
 
+# Relax minimum release age protection for owned packages
+minimumReleaseAgeExclude:
+  - '@esrf/eslint-config'
+
 # Save exact dependency versions in `package.json`
 savePrefix: ''
 
-# Add minimum release age protection
-minimumReleaseAge: 1440
+# Approve specific build scripts
+allowBuilds:
+  cypress: true
+  esbuild: true
+
+# storybook is not used here but is a peer of eslint-plugin-storybook
+peerDependencyRules:
+  ignoreMissing:
+    - 'storybook'
