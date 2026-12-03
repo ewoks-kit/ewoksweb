@@ -22,6 +22,7 @@ const config = defineConfig([
       'regexp/no-unused-capturing-group': 'off',
       'regexp/sort-character-class-elements': 'off',
       'unicorn/better-regex': 'off',
+      'unicorn/consistent-conditional-object-spread': ['off'], // && and ? .. : {} are not always equivalent
       'unicorn/prefer-blob-reading-methods': 'off',
       'unicorn/prefer-global-this': 'off',
       'unicorn/switch-case-braces': 'off',
