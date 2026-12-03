@@ -45,7 +45,6 @@ function copyFileSync(source, target) {
  * @see https://stackoverflow.com/a/26038979
  */
 function copyFolderRecursiveSync(source, target, root = false) {
-  let files = [];
   // Check if folder needs to be created or integrated
   const targetFolder = root ? target : path.join(target, path.basename(source));
   if (!fs.existsSync(targetFolder)) {
@@ -53,7 +52,7 @@ function copyFolderRecursiveSync(source, target, root = false) {
   }
   // Copy
   if (fs.lstatSync(source).isDirectory()) {
-    files = fs.readdirSync(source);
+    const files = fs.readdirSync(source);
     files.forEach((file) => {
       const curSource = path.join(source, file);
       if (fs.lstatSync(curSource).isDirectory()) {

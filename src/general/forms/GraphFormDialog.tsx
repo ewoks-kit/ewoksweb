@@ -75,6 +75,7 @@ export default function GraphFormDialog(props: Props) {
       handleClose();
       // `flushSync` forces React to reset the workflow history _before_ navigating, to make sure the user doesn't see
       // the "unsaved changes" prompt - cf. https://github.com/ewoks-kit/ewoksweb/issues/278)
+      // eslint-disable-next-line @eslint-react/dom-no-flush-sync
       flushSync(() => resetWorkflowHistory());
       setSearchParams({ workflow: name });
       onSuccess?.();

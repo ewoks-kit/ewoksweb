@@ -11,6 +11,7 @@ import { type EwoksJob, QueryKey } from './api/models';
 import { type EwoksEvent } from './ewoksTypes';
 
 export const SocketClientContext = createContext({} as Socket);
+SocketClientContext.displayName = 'SocketClientContext';
 
 export function useSocketClientContext() {
   return useContext(SocketClientContext);
@@ -43,11 +44,7 @@ function SocketClientProvider(props: PropsWithChildren<Props>) {
     };
   }, [socket, queryClient]);
 
-  return (
-    <SocketClientContext.Provider value={socket}>
-      {children}
-    </SocketClientContext.Provider>
-  );
+  return <SocketClientContext value={socket}>{children}</SocketClientContext>;
 }
 
 export default SocketClientProvider;

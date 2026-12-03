@@ -73,7 +73,7 @@ function InputTable(props: Props) {
     >
       <ExecuteParamsTableHeader />
       <TableBody>
-        {[...rows.entries()].map(([rowId, inputData]) => (
+        {[...rows].map(([rowId, inputData]) => (
           <TableRow key={rowId}>
             <TableCell align="left" size="small">
               <FormControl>

@@ -10,7 +10,7 @@ export function curateNodeData(
   nodesData: Map<string, NodeData>,
 ): Map<string, NodeData> {
   return new Map(
-    [...nodesData.entries()].map(([nodeId, nodeData]) => {
+    [...nodesData].map(([nodeId, nodeData]) => {
       return [
         nodeId,
         {
@@ -33,7 +33,7 @@ export function curateEdgeData(
   edgesData: Map<string, LinkData>,
 ): Map<string, LinkData> {
   return new Map(
-    [...edgesData.entries()].map(([edgeId, edgeData]) => {
+    [...edgesData].map(([edgeId, edgeData]) => {
       const {
         data_mapping: rawDataMapping,
         conditions: rawConditions,

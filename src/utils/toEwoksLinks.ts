@@ -5,7 +5,7 @@ import {
   hasDefinedFields,
   calcDataMapping,
   notUndefinedValue,
-} from '../utils/utils';
+} from './utils';
 import { isString } from './typeGuards';
 
 function handleRequired(required: boolean | 'auto' | undefined) {
