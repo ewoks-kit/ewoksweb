@@ -18,12 +18,11 @@ import useWorkflowStore from '../../../store/useWorkflowStore';
 import SuspenseBoundary from '../../../suspense/SuspenseBoundary';
 import { textForError } from '../../../utils';
 import AddEntryRow from '../../Sidebar/table/controls/AddEntryRow';
-import type { EngineDropdownOption } from '../models';
+import { type EngineDropdownOption } from '../models';
 import styles from './ExecutionDialog.module.css';
 import ExecutionOptions from './ExecutionOptions';
 import InputTable from './InputTable';
-import type { ExecutionInputTableRow } from './models';
-import { EMPTY_INPUT } from './models';
+import { type ExecutionInputTableRow, EMPTY_INPUT } from './models';
 import { execute } from './utils';
 
 interface Props {

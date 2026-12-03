@@ -3,7 +3,7 @@ import TableBody from '@mui/material/TableBody';
 import TableRow from '@mui/material/TableRow';
 import React from 'react';
 
-import type { DataMapping, Options } from '../../../types';
+import { type DataMapping, type Options } from '../../../types';
 import AddEntryRow from './controls/AddEntryRow';
 import RemoveRowCell from './controls/RemoveRowCell';
 import StrOrNumEditCell from './StrOrNumEditCell';

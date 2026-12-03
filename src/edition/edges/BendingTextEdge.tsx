@@ -1,5 +1,4 @@
-import type { EdgeProps } from '@xyflow/react';
-import { BaseEdge, getBezierPath } from '@xyflow/react';
+import { type EdgeProps, BaseEdge, getBezierPath } from '@xyflow/react';
 
 import styles from './CustomEdges.module.css';
 

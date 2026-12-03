@@ -1,5 +1,5 @@
 import { NodeResizer } from '@xyflow/react';
-import type { PropsWithChildren } from 'react';
+import { type PropsWithChildren } from 'react';
 
 import styles from './Nodes.module.css';
 

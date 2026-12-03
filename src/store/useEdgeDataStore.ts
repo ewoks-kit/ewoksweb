@@ -1,7 +1,7 @@
 import { merge } from 'lodash';
 import { create } from 'zustand';
 
-import type { EdgeWithData, LinkData } from '../types';
+import { type EdgeWithData, type LinkData } from '../types';
 
 export interface EdgeDataState {
   edgesData: Map<string, LinkData>;

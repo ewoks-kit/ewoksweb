@@ -1,8 +1,8 @@
-import type {
-  EwoksIONode,
-  EwoksLink,
-  EwoksNode,
-  Workflow,
+import {
+  type EwoksIONode,
+  type EwoksLink,
+  type EwoksNode,
+  type Workflow,
 } from '../ewoksTypes';
 import {
   calcCommonNodeUiProps,

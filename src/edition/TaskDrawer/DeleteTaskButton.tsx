@@ -2,11 +2,13 @@ import { Delete } from '@mui/icons-material';
 import { IconButton } from '@mui/material';
 import { useState } from 'react';
 
-import { deleteTask as deleteTaskOnServer } from '../../api/tasks';
-import { useInvalidateTasks } from '../../api/tasks';
+import {
+  deleteTask as deleteTaskOnServer,
+  useInvalidateTasks,
+} from '../../api/tasks';
 import ConfirmDialog from '../../general/ConfirmDialog';
 import useSnackbarStore from '../../store/useSnackbarStore';
-import type { Task } from '../../types';
+import { type Task } from '../../types';
 import { textForError } from '../../utils';
 import styles from './TaskButtonGroup.module.css';
 

@@ -1,10 +1,10 @@
-import type {
-  EwoksEvent,
-  EwoksLink,
-  EwoksNode,
-  GraphDetails,
+import {
+  type EwoksEvent,
+  type EwoksLink,
+  type EwoksNode,
+  type GraphDetails,
 } from '../ewoksTypes';
-import type { Task, WorkflowDescription } from '../types';
+import { type Task, type WorkflowDescription } from '../types';
 
 export interface ListResponse {
   identifiers: string[];

@@ -1,7 +1,5 @@
-import { Autocomplete } from '@mui/material';
-import { FormControl, TextField } from '@mui/material';
-import type { Edge } from '@xyflow/react';
-import { useReactFlow } from '@xyflow/react';
+import { Autocomplete, FormControl, TextField } from '@mui/material';
+import { type Edge, useReactFlow } from '@xyflow/react';
 
 import useEdgeDataStore from '../../../store/useEdgeDataStore';
 import { assertEdgeDataDefined, isDefined } from '../../../utils/typeGuards';

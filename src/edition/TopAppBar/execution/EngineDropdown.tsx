@@ -1,4 +1,4 @@
-import type { EngineDropdownOption } from '../models';
+import { type EngineDropdownOption } from '../models';
 import styles from './ExecutionOptions.module.css';
 
 interface Props {

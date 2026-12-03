@@ -1,16 +1,16 @@
 import { useSuspenseQuery, useQueryClient } from '@tanstack/react-query';
 
-import type { Task } from '../types';
+import { type Task } from '../types';
 import { getTaskName } from '../utils';
 import { assertDefined } from '../utils/typeGuards';
 import { client } from './client';
-import type {
-  DeleteResponse,
-  ListResponse,
-  TaskDescriptionsResponse,
-  TaskResponse,
+import {
+  type DeleteResponse,
+  type ListResponse,
+  type TaskDescriptionsResponse,
+  type TaskResponse,
+  QueryKey,
 } from './models';
-import { QueryKey } from './models';
 
 const TEST_TASKS = new Set([
   'ewokscore.tests.examples.tasks.sumlist.SumList',

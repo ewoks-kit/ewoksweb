@@ -7,12 +7,11 @@ import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
 import ListItemButton from '@mui/material/ListItemButton';
 import ListItemText from '@mui/material/ListItemText';
-import type { XYPosition } from '@xyflow/react';
-import { useReactFlow } from '@xyflow/react';
+import { type XYPosition, useReactFlow } from '@xyflow/react';
 import { useRef } from 'react';
 
 import { fetchWorkflow } from '../../api/workflows';
-import type { Workflow } from '../../ewoksTypes';
+import { type Workflow } from '../../ewoksTypes';
 import OpenGraphInput from '../../general/OpenGraphInput';
 import WorkflowDropdown from '../../general/WorkflowDropdown';
 import useNodeDataStore from '../../store/useNodeDataStore';

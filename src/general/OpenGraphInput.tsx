@@ -1,7 +1,6 @@
-import type { ChangeEvent, ForwardedRef } from 'react';
-import { forwardRef } from 'react';
+import { type ChangeEvent, type ForwardedRef, forwardRef } from 'react';
 
-import type { Workflow } from '../ewoksTypes';
+import { type Workflow } from '../ewoksTypes';
 import { loadGraphFromFile as graphFromFileLoader } from '../utils';
 
 interface Props {

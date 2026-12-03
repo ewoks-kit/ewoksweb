@@ -3,8 +3,7 @@ import { IconButton } from '@mui/material';
 import { nanoid } from 'nanoid';
 
 import useNodeDataStore from '../../../store/useNodeDataStore';
-import type { DefaultInput, NodeData } from '../../../types';
-import { RowType } from '../../../types';
+import { type DefaultInput, type NodeData, RowType } from '../../../types';
 import { DEFAULT_NODE_VALUES } from '../../../utils/defaultValues';
 import { assertNodeDataDefined } from '../../../utils/typeGuards';
 import sidebarStyle from '../sidebarStyle';

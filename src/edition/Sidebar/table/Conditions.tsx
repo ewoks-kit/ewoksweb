@@ -1,9 +1,8 @@
-import type { Edge } from '@xyflow/react';
+import { type Edge } from '@xyflow/react';
 import { nanoid } from 'nanoid';
 
 import useEdgeDataStore from '../../../store/useEdgeDataStore';
-import type { Condition, LinkData } from '../../../types';
-import { RowType } from '../../../types';
+import { type Condition, type LinkData, RowType } from '../../../types';
 import { assertEdgeDataDefined } from '../../../utils/typeGuards';
 import EditableTable from './EditableTable';
 import styles from './Table.module.css';

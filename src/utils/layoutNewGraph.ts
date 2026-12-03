@@ -1,6 +1,6 @@
 import ELK from 'elkjs';
 
-import type { RFEdge, RFNode } from '../types';
+import { type RFEdge, type RFNode } from '../types';
 
 export default async function layoutNewGraph(
   nodes: RFNode[],

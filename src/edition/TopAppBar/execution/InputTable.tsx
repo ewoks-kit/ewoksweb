@@ -7,8 +7,7 @@ import {
 } from '@mui/material';
 
 import useNodeDataStore from '../../../store/useNodeDataStore';
-import type { Options, RowValue } from '../../../types';
-import { RowType } from '../../../types';
+import { type Options, type RowValue, RowType } from '../../../types';
 import { assertDefined } from '../../../utils/typeGuards';
 import RemoveRowButton from '../../Sidebar/table/controls/RemoveRowButton';
 import TypeSelectCell from '../../Sidebar/table/controls/TypeSelectCell';
@@ -17,7 +16,7 @@ import StrOrNumEditCell from '../../Sidebar/table/StrOrNumEditCell';
 import { calcNodeInputOptions } from '../../Sidebar/table/utils';
 import ExecuteParamsTableHeader from './ExecuteParamsTableHeader';
 import InputTargetDropdown from './InputTargetDropdown';
-import type { ExecutionInputTableRow, InputTarget } from './models';
+import { type ExecutionInputTableRow, type InputTarget } from './models';
 
 interface Props {
   rows: Map<string, ExecutionInputTableRow>;

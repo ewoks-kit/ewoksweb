@@ -1,23 +1,19 @@
 import { useKeyboardEvent } from '@react-hookz/web';
-import type {
-  Connection,
-  Edge,
-  EdgeChange,
-  NodeChange,
-  XYPosition,
-} from '@xyflow/react';
-import { addEdge } from '@xyflow/react';
 import {
+  type Connection,
+  type Edge,
+  type EdgeChange,
+  type NodeChange,
+  type XYPosition,
+  addEdge,
   applyEdgeChanges,
   applyNodeChanges,
   Controls,
   ReactFlow,
   useReactFlow,
+  useStoreApi,
 } from '@xyflow/react';
-import { useStoreApi } from '@xyflow/react';
-import type { DragEventHandler } from 'react';
-import { useState } from 'react';
-import { useRef } from 'react';
+import { type DragEventHandler, useState, useRef } from 'react';
 
 import { useTasks } from '../../api/tasks';
 import { useWorkflow } from '../../api/workflows';
@@ -26,8 +22,7 @@ import useNodeDataStore from '../../store/useNodeDataStore';
 import useSnackbarStore from '../../store/useSnackbarStore';
 import useWorkflowHistory from '../../store/useWorkflowHistory';
 import useWorkflowStore from '../../store/useWorkflowStore';
-import type { RFNode, Task } from '../../types';
-import { WorkflowSource } from '../../types';
+import { type RFNode, type Task, WorkflowSource } from '../../types';
 import { getNodesData } from '../../utils';
 import isValidLink from '../../utils/IsValidLink';
 import BendingTextEdge from '../edges/BendingTextEdge';

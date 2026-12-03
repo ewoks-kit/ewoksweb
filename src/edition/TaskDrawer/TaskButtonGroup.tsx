@@ -3,7 +3,7 @@ import { IconButton } from '@mui/material';
 import { useState } from 'react';
 
 import TaskForm from '../../general/forms/TaskForm';
-import type { Task } from '../../types';
+import { type Task } from '../../types';
 import DeleteTaskButton from './DeleteTaskButton';
 import styles from './TaskButtonGroup.module.css';
 

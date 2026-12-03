@@ -1,9 +1,14 @@
-import type { Edge, Node } from '@xyflow/react';
+import { type Edge, type Node } from '@xyflow/react';
 
 import { postTask, putTask } from '../../api/tasks';
-import type { LinkData, NodeData, Task, TaskType } from '../../types';
+import {
+  type LinkData,
+  type NodeData,
+  type Task,
+  type TaskType,
+} from '../../types';
 import { assertDefined } from '../../utils/typeGuards';
-import type { TaskFields } from './models';
+import { type TaskFields } from './models';
 
 export async function submitTaskFormData(
   formData: TaskFields,

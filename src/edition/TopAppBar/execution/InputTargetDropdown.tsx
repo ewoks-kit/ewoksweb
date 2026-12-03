@@ -2,7 +2,7 @@ import { Select } from '@mui/material';
 
 import useNodeDataStore from '../../../store/useNodeDataStore';
 import { assertStr } from '../../../utils/typeGuards';
-import type { InputTarget } from './models';
+import { type InputTarget } from './models';
 
 interface Props {
   defaultValue: InputTarget;

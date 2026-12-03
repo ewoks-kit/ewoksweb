@@ -1,6 +1,5 @@
-import type { Node } from '@xyflow/react';
-import type { Edge, XYPosition } from '@xyflow/react';
-import type { CSSProperties } from 'react';
+import { type Node, type Edge, type XYPosition } from '@xyflow/react';
+import { type CSSProperties } from 'react';
 
 export type TaskType =
   | 'graphInput'

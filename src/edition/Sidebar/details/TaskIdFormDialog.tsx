@@ -11,7 +11,7 @@ import { useForm } from 'react-hook-form';
 import { useTasks } from '../../../api/tasks';
 import { useNodesIds } from '../../../store/graph-hooks';
 import useNodeDataStore from '../../../store/useNodeDataStore';
-import type { NodeData } from '../../../types';
+import { type NodeData } from '../../../types';
 import { calcTaskProps } from '../../../utils/convertEwoksWorkflowToRFNodes';
 import { assertDefined } from '../../../utils/typeGuards';
 import { generateUniqueNodeId } from '../../../utils/utils';

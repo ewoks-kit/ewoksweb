@@ -1,8 +1,8 @@
-import type { Edge } from '@xyflow/react';
+import { type Edge } from '@xyflow/react';
 import { nanoid } from 'nanoid';
 
 import useEdgeDataStore from '../../../store/useEdgeDataStore';
-import type { DataMapping } from '../../../types';
+import { type DataMapping } from '../../../types';
 import { assertEdgeDataDefined } from '../../../utils/typeGuards';
 import DataMappingTable from './DataMappingTable';
 import styles from './Table.module.css';

@@ -4,17 +4,17 @@ import {
   useSuspenseQuery,
 } from '@tanstack/react-query';
 
-import type { Workflow } from '../ewoksTypes';
+import { type Workflow } from '../ewoksTypes';
 import { assertDefined } from '../utils/typeGuards';
 import { client } from './client';
-import type {
-  DeleteResponse,
-  ExecuteWorkflowResponse,
-  ExecutionParams,
-  WorkflowDescriptionsResponse,
-  WorkflowResponse,
+import {
+  type DeleteResponse,
+  type ExecuteWorkflowResponse,
+  type ExecutionParams,
+  type WorkflowDescriptionsResponse,
+  type WorkflowResponse,
+  QueryKey,
 } from './models';
-import { QueryKey } from './models';
 
 async function fetchWorkflowDescriptions() {
   const response = await client.get<WorkflowDescriptionsResponse>(

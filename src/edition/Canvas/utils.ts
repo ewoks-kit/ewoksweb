@@ -1,9 +1,9 @@
-import type { Connection } from '@xyflow/react';
+import { type Connection } from '@xyflow/react';
 
-import type { EdgeWithData, NodeData, Task } from '../../types';
+import { type EdgeWithData, type NodeData, type Task } from '../../types';
 import { DEFAULT_LINK_VALUES } from '../../utils/defaultValues';
 import { assertTaskInfo } from '../../utils/typeGuards';
-import type { TaskInfo } from './models';
+import { type TaskInfo } from './models';
 
 function isPpfTask(task: Task) {
   return ['ppfmethod', 'ppfport'].includes(task.task_type);

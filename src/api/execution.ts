@@ -1,11 +1,14 @@
 import { useSuspenseQuery } from '@tanstack/react-query';
 
-import type { filterParams } from '../types';
+import { type filterParams } from '../types';
 import { assertDefined } from '../utils/typeGuards';
 import { client } from './client';
-import type { QueuesResponse } from './models';
-import type { EwoksJob, ExecutedJobsResponse } from './models';
-import { QueryKey } from './models';
+import {
+  type QueuesResponse,
+  type EwoksJob,
+  type ExecutedJobsResponse,
+  QueryKey,
+} from './models';
 
 async function fetchExecutionEvents(
   queryParams: filterParams | undefined,

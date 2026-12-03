@@ -1,9 +1,9 @@
-import type {
-  EwoksIOLinkAttributes,
-  EwoksIONode,
-  EwoksNodeUiProps,
+import {
+  type EwoksIOLinkAttributes,
+  type EwoksIONode,
+  type EwoksNodeUiProps,
 } from '../ewoksTypes';
-import type { EdgeWithData, NodeWithData, Note } from '../types';
+import { type EdgeWithData, type NodeWithData, type Note } from '../types';
 import { assertDefined, isString } from './typeGuards';
 import {
   calcDataMapping,

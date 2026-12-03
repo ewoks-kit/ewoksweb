@@ -1,7 +1,7 @@
 import { ErrorBoundary } from 'react-error-boundary';
 import { Link } from 'wouter';
 
-import type { EwoksJob } from '../api/models';
+import { type EwoksJob } from '../api/models';
 import styles from './MonitorPage.module.css';
 import WorkflowItem from './WorkflowItem';
 import WorkflowItemErrorFallback from './WorkflowItemErrorFallback';

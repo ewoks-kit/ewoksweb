@@ -1,6 +1,6 @@
 import InfoIcon from '@mui/icons-material/Info';
 import IconButton from '@mui/material/IconButton';
-import type { Edge } from '@xyflow/react';
+import { type Edge } from '@xyflow/react';
 
 import useEdgeDataStore from '../../../store/useEdgeDataStore';
 import { assertEdgeDataDefined } from '../../../utils/typeGuards';

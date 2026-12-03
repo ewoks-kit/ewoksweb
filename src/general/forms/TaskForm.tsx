@@ -1,7 +1,7 @@
-import { Alert } from '@mui/material';
-import { FormControl } from '@mui/material';
-import { InputLabel } from '@mui/material';
 import {
+  Alert,
+  FormControl,
+  InputLabel,
   Button,
   Dialog,
   DialogActions,
@@ -17,12 +17,11 @@ import { useInvalidateTasks } from '../../api/tasks';
 import commonStrings from '../../commonStrings.json';
 import useSnackbarStore from '../../store/useSnackbarStore';
 import SuspenseBoundary from '../../suspense/SuspenseBoundary';
-import type { Task } from '../../types';
+import { type Task } from '../../types';
 import { textForError } from '../../utils';
 import FormField from './FormField';
 import IconDropdown from './IconDropdown';
-import type { TaskFields } from './models';
-import { TASK_TYPES } from './models';
+import { type TaskFields, TASK_TYPES } from './models';
 import styles from './TaskForm.module.css';
 import { submitTaskFormData } from './utils';
 

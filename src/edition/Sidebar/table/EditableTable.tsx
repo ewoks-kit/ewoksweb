@@ -3,8 +3,12 @@ import TableBody from '@mui/material/TableBody';
 import TableRow from '@mui/material/TableRow';
 
 import useSnackbarStore from '../../../store/useSnackbarStore';
-import type { InputTableRow, Options, RowValue } from '../../../types';
-import { RowType } from '../../../types';
+import {
+  type InputTableRow,
+  type Options,
+  type RowValue,
+  RowType,
+} from '../../../types';
 import AddEntryRow from './controls/AddEntryRow';
 import RemoveRowCell from './controls/RemoveRowCell';
 import TypeSelectCell from './controls/TypeSelectCell';

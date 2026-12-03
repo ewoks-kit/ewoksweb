@@ -1,6 +1,6 @@
 import { Button } from '@mui/material';
-import type { PropsWithChildren } from 'react';
-import type { FallbackProps } from 'react-error-boundary';
+import { type PropsWithChildren } from 'react';
+import { type FallbackProps } from 'react-error-boundary';
 
 import { hasMessage } from '../utils/typeGuards';
 

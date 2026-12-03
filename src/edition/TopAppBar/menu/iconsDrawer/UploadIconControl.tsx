@@ -1,7 +1,6 @@
 import { CloudUpload } from '@mui/icons-material';
 import { Button } from '@mui/material';
-import type { ChangeEvent, SyntheticEvent } from 'react';
-import { useState } from 'react';
+import { type ChangeEvent, type SyntheticEvent, useState } from 'react';
 
 import { postIcon, useInvalidateIcons } from '../../../../api/icons';
 import useSnackbarStore from '../../../../store/useSnackbarStore';

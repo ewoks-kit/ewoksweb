@@ -1,6 +1,6 @@
 import TableCell from '@mui/material/TableCell';
 
-import type { Options } from '../../../types';
+import { type Options } from '../../../types';
 import StrOrNumEditControl from './controls/StrOrNumEditControl';
 import styles from './CustomTableCell.module.css';
 

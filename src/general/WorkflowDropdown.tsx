@@ -1,13 +1,12 @@
 import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
 import { Autocomplete, CircularProgress, TextField } from '@mui/material';
-import type { Ref } from 'react';
-import { forwardRef, useEffect } from 'react';
+import { type Ref, forwardRef, useEffect } from 'react';
 
 import { useWorkflowDescriptionsDLE } from '../api/workflows';
 import commonStrings from '../commonStrings.json';
 import useSnackbarStore from '../store/useSnackbarStore';
 import { textForError } from '../utils';
-import type { WorkflowOption } from './models';
+import { type WorkflowOption } from './models';
 import styles from './WorkflowDropdown.module.css';
 import { isWorkflowOption, sortByCategory } from './utils';
 

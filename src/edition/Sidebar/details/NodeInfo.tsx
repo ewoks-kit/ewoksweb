@@ -1,7 +1,7 @@
 import InfoIcon from '@mui/icons-material/Info';
 import { IconButton } from '@mui/material';
 
-import type { NodeData } from '../../../types';
+import { type NodeData } from '../../../types';
 import sidebarStyle from '../sidebarStyle';
 import SidebarTooltip from '../SidebarTooltip';
 import TaskArrayProperty from './TaskArrayProperty';

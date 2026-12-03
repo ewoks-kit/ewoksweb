@@ -1,4 +1,4 @@
-import type { NodeProps } from '@xyflow/react';
+import { type NodeProps } from '@xyflow/react';
 
 import useNodeDataStore from '../../store/useNodeDataStore';
 import SuspenseBoundary from '../../suspense/SuspenseBoundary';

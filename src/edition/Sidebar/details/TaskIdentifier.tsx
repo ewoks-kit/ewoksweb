@@ -3,7 +3,7 @@ import { IconButton } from '@mui/material';
 import { useState } from 'react';
 
 import SuspenseBoundary from '../../../suspense/SuspenseBoundary';
-import type { NodeData } from '../../../types';
+import { type NodeData } from '../../../types';
 import TaskIdFormDialog from './TaskIdFormDialog';
 import styles from './TaskProperty.module.css';
 

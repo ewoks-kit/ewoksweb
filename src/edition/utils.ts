@@ -1,5 +1,5 @@
 import { type Node } from '@xyflow/react';
-import type { NodeData, Task } from '../types';
+import { type NodeData, type Task } from '../types';
 import { getTaskName } from '../utils';
 
 export const GRAPH_INPUT_ICON = 'graphInput.svg';

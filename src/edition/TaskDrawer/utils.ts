@@ -1,8 +1,7 @@
-import type { Node, XYPosition } from '@xyflow/react';
-import { Position } from '@xyflow/react';
+import { type Node, type XYPosition, Position } from '@xyflow/react';
 
-import type { EwoksIONode, Workflow } from '../../ewoksTypes';
-import type { NodeData, RFNode } from '../../types';
+import { type EwoksIONode, type Workflow } from '../../ewoksTypes';
+import { type NodeData, type RFNode } from '../../types';
 import { generateUniqueNodeId } from '../../utils/utils';
 
 export async function loadSubworkflow(

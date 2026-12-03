@@ -1,8 +1,8 @@
 import { nanoid } from 'nanoid';
 
 import { colorToRFEdgeStyle } from '../edition/Sidebar/edit/utils';
-import type { EwoksLinkUiProps, Workflow } from '../ewoksTypes';
-import type { Condition, EdgeWithData, Task } from '../types';
+import { type EwoksLinkUiProps, type Workflow } from '../ewoksTypes';
+import { type Condition, type EdgeWithData, type Task } from '../types';
 import { findLinkInputs, findLinkOutputs } from './calcTasksForLink';
 import { inputNodesAndLinks, outputNodesAndLinks } from './subgraphUtils';
 import {

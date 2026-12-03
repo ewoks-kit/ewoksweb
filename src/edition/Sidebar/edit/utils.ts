@@ -1,5 +1,5 @@
-import type { RFMarkerEnd } from '../../../types';
-import type { MarkerEndOption } from './models';
+import { type RFMarkerEnd } from '../../../types';
+import { type MarkerEndOption } from './models';
 import { convertRFMarkerEndToEwoks } from '../../../utils/utils';
 import { DEFAULT_LINK_VALUES } from '../../../utils/defaultValues';
 

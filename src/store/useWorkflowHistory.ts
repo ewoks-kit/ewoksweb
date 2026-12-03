@@ -1,11 +1,11 @@
-import type { Edge, Node } from '@xyflow/react';
+import { type Edge, type Node } from '@xyflow/react';
 import isEqual from 'lodash/isEqual';
 import { create } from 'zustand';
 
-import type { GraphDetails, Workflow } from '../ewoksTypes';
+import { type GraphDetails, type Workflow } from '../ewoksTypes';
 import { toEwoksWorkflow } from '../utils';
-import type { EdgeDataState } from './useEdgeDataStore';
-import type { NodeDataState } from './useNodeDataStore';
+import { type EdgeDataState } from './useEdgeDataStore';
+import { type NodeDataState } from './useNodeDataStore';
 
 interface State {
   workflowHistory: Workflow[];

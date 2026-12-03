@@ -1,9 +1,9 @@
-import type {
-  Condition,
-  DataMapping,
-  DefaultInput,
-  LinkData,
-  NodeData,
+import {
+  type Condition,
+  type DataMapping,
+  type DefaultInput,
+  type LinkData,
+  type NodeData,
 } from '../../types';
 
 export function curateNodeData(

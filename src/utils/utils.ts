@@ -1,14 +1,18 @@
 import { nanoid } from 'nanoid';
 
-import type {
-  EwoksDataMapping,
-  EwoksIOLinkAttributes,
-  EwoksIONodeUiProps,
-  EwoksMarkerEnd,
-  EwoksMarkerEndLegacy,
+import {
+  type EwoksDataMapping,
+  type EwoksIOLinkAttributes,
+  type EwoksIONodeUiProps,
+  type EwoksMarkerEnd,
+  type EwoksMarkerEndLegacy,
 } from '../ewoksTypes';
-import type { DataMapping, RFMarkerEnd, RowValue } from '../types';
-import { RowType } from '../types';
+import {
+  type DataMapping,
+  type RFMarkerEnd,
+  type RowValue,
+  RowType,
+} from '../types';
 import { DEFAULT_LINK_VALUES } from './defaultValues';
 import { isMarkerType } from './typeGuards';
 import { type EdgeMarkerType, MarkerType } from '@xyflow/react';

@@ -1,20 +1,20 @@
-import type { Edge, Node } from '@xyflow/react';
+import { type Edge, type Node } from '@xyflow/react';
 
 import { fetchWorkflow } from './api/workflows';
 import { curateEdgeData, curateNodeData } from './edition/TopAppBar/utils';
-import type { EwoksNode, GraphDetails, Workflow } from './ewoksTypes';
+import { type EwoksNode, type GraphDetails, type Workflow } from './ewoksTypes';
 import { enrichWithData } from './general/forms/utils';
 import orange3 from './images/orange3.png';
 import useEdgeDataStore from './store/useEdgeDataStore';
 import useNodeDataStore from './store/useNodeDataStore';
 import useSnackbarStore from './store/useSnackbarStore';
-import type {
-  EdgeWithData,
-  Icon,
-  LinkData,
-  NodeData,
-  NodeWithData,
-  Task,
+import {
+  type EdgeWithData,
+  type Icon,
+  type LinkData,
+  type NodeData,
+  type NodeWithData,
+  type Task,
 } from './types';
 import {
   computeInputNodes,

@@ -1,6 +1,5 @@
-import type { SvgIcon } from '@mui/material';
-import { ListItemText, MenuItem } from '@mui/material';
-import type { PropsWithChildren } from 'react';
+import { type SvgIcon, ListItemText, MenuItem } from '@mui/material';
+import { type PropsWithChildren } from 'react';
 
 import KeyStrokeHint from '../../KeyStrokeHint';
 import { useActionMenuContext } from './ActionMenuContext';
