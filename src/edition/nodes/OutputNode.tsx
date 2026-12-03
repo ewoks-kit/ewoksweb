@@ -11,8 +11,9 @@ import NodeLabel from './NodeLabel';
 import styles from './Nodes.module.css';
 
 function OutputNode(props: NodeProps) {
-  const nodeData = useNodeDataStore((state) => state.nodesData.get(props.id));
-  assertNodeDataDefined(nodeData, props.id);
+  const { id } = props;
+  const nodeData = useNodeDataStore((state) => state.nodesData.get(id));
+  assertNodeDataDefined(nodeData, id);
   const { ui_props: uiProps } = nodeData;
 
   const { borderColor } = uiProps;
@@ -23,10 +24,10 @@ function OutputNode(props: NodeProps) {
       <InputHandle />
       {withImage && (
         <SuspenseBoundary>
-          <NodeIcon nodeId={props.id} icon={GRAPH_OUTPUT_ICON} />
+          <NodeIcon nodeId={id} icon={GRAPH_OUTPUT_ICON} />
         </SuspenseBoundary>
       )}
-      <NodeLabel id={props.id} label={nodeData.ewoks_props.label} />
+      <NodeLabel id={id} label={nodeData.ewoks_props.label} />
     </div>
   );
 }

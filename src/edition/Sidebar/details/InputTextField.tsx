@@ -9,8 +9,7 @@ interface InputTextFieldProps {
 }
 
 export default function InputTextField(props: InputTextFieldProps) {
-  const { label, defaultValue } = props;
-
+  const { label, defaultValue, onValueSave } = props;
   return (
     <div className={styles.entry}>
       <FormControl variant="standard" fullWidth size="small">
@@ -19,7 +18,7 @@ export default function InputTextField(props: InputTextFieldProps) {
           variant="outlined"
           value={defaultValue || ''}
           margin="dense"
-          onChange={(event) => props.onValueSave(event.target.value)}
+          onChange={(event) => onValueSave(event.target.value)}
           multiline
           slotProps={{
             htmlInput: { 'aria-label': `Edit ${label.toLowerCase()}` },
