@@ -5,7 +5,7 @@ import styles from './Details.module.css';
 interface InputTextFieldProps {
   label: string;
   defaultValue: string | undefined;
-  onValueSave(value: string): void;
+  onValueSave: (value: string) => void;
 }
 
 export default function InputTextField(props: InputTextFieldProps) {
