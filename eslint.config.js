@@ -9,9 +9,6 @@ const config = defineConfig([
   {
     rules: {
       'simple-import-sort/imports': 'off',
-      'import/consistent-type-specifier-style': 'off',
-      'import/no-duplicates': 'off',
-      'import/no-unresolved': 'off',
       'array-callback-return': 'off',
       complexity: 'off',
       'func-style': 'off',
@@ -24,10 +21,6 @@ const config = defineConfig([
       'unicorn/prefer-blob-reading-methods': 'off',
       'unicorn/prefer-global-this': 'off',
       'unicorn/switch-case-braces': 'off',
-      'react/destructuring-assignment': 'off',
-      'react/display-name': 'off',
-      'react/jsx-curly-brace-presence': 'off',
-      'react/no-multi-comp': 'off',
       '@typescript-eslint/ban-ts-comment': 'off',
       '@typescript-eslint/explicit-module-boundary-types': 'off',
       '@typescript-eslint/method-signature-style': 'off',
