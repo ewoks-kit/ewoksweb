@@ -50,6 +50,7 @@ const config = defineConfig([
       '@typescript-eslint/non-nullable-type-assertion-style': 'off',
       '@typescript-eslint/prefer-optional-chain': 'off',
       '@typescript-eslint/promise-function-async': 'off',
+      // Too opinionated rules
       'unicorn/consistent-conditional-object-spread': 'off',
       'unicorn/prefer-combined-guards': 'off',
     },
