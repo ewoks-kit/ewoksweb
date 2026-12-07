@@ -89,7 +89,7 @@ export function hasDefinedFields(obj: object | null | undefined): boolean {
     return false;
   }
 
-  return Object.values(obj).some((value) => {
+  return (Object.values(obj) as unknown[]).some((value) => {
     return typeof value === 'object'
       ? hasDefinedFields(value)
       : typeof value === 'string'

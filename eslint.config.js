@@ -52,7 +52,6 @@ const config = defineConfig([
       '@typescript-eslint/promise-function-async': 'off',
       'unicorn/consistent-conditional-object-spread': 'off',
       'unicorn/prefer-logical-operator-over-ternary': 'off',
-      '@typescript-eslint/no-unsafe-argument': 'off',
       'unicorn/prefer-combined-guards': 'off',
     },
   },
