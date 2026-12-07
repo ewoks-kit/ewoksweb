@@ -13,7 +13,6 @@ const config = defineConfig([
       'func-style': 'off',
       'no-param-reassign': 'off',
       'regexp/no-dupe-characters-character-class': 'off',
-      'regexp/no-super-linear-move': 'off',
       'regexp/sort-character-class-elements': 'off',
       'unicorn/prefer-blob-reading-methods': 'off',
       'unicorn/prefer-global-this': 'off',
