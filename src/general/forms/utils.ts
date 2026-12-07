@@ -7,7 +7,6 @@ import {
   type Task,
   type TaskType,
 } from '../../types';
-import { assertDefined } from '../../utils/typeGuards';
 import { type TaskFields } from './models';
 
 export async function submitTaskFormData(
@@ -62,16 +61,6 @@ export function hasDuplicates(arr: string[]): boolean {
     return false;
   }
   return new Set(arr).size < arr.length;
-}
-
-export function enrichWithData<T extends Node | Edge>(
-  element: T,
-  dataContainer: Map<string, T extends Node ? NodeData : LinkData>,
-) {
-  const data = dataContainer.get(element.id);
-  assertDefined(data);
-
-  return { ...element, data };
 }
 
 function parseTaskIO(

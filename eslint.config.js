@@ -54,7 +54,6 @@ const config = defineConfig([
       'unicorn/consistent-conditional-object-spread': 'off',
       '@eslint-react/immutability': 'off',
       'unicorn/consistent-destructuring': 'off',
-      'import-x/no-cycle': 'off',
       '@eslint-react/no-forward-ref': 'off',
       'unicorn/prefer-logical-operator-over-ternary': 'off',
       '@eslint-react/no-missing-component-display-name': 'off',
