@@ -33,7 +33,7 @@ export function transformInObject(
   type: string | undefined,
 ): object {
   if (type === 'list') {
-    return Array.isArray(value) ? value : [];
+    return Array.isArray(value) ? (value as unknown[]) : [];
   }
 
   if (type === 'dict') {
