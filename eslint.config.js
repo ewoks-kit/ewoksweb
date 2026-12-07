@@ -12,7 +12,6 @@ const config = defineConfig([
       complexity: 'off',
       'func-style': 'off',
       'no-param-reassign': 'off',
-      'regexp/sort-alternatives': 'off',
       'regexp/no-dupe-characters-character-class': 'off',
       'regexp/no-super-linear-move': 'off',
       'regexp/sort-character-class-elements': 'off',
