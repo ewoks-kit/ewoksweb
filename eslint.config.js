@@ -56,7 +56,6 @@ const config = defineConfig([
       '@eslint-react/no-missing-component-display-name': 'off',
       '@eslint-react/static-components': 'off',
       '@eslint-react/naming-convention-ref-name': 'off',
-      '@eslint-react/no-context-provider': 'off',
       '@eslint-react/purity': 'off',
       'unicorn/prefer-array-last-methods': 'off',
       '@eslint-react/jsx-no-key-after-spread': 'off',

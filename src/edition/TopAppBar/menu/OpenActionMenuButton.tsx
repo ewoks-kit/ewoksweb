@@ -57,7 +57,7 @@ export default function OpenActionMenuButton() {
           horizontal: 'center',
         }}
       >
-        <ActionMenuContext.Provider value={{ open, onClose }}>
+        <ActionMenuContext value={{ open, onClose }}>
           <SuspenseBoundary>
             <OpenNewWorkflowMenuItem />
           </SuspenseBoundary>
@@ -70,7 +70,7 @@ export default function OpenActionMenuButton() {
           <DeleteMenuItem />
           <OpenDrawerMenuItem />
           <NewTaskMenuItem />
-        </ActionMenuContext.Provider>
+        </ActionMenuContext>
       </Menu>
     </div>
   );
