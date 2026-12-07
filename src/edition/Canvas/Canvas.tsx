@@ -1,16 +1,14 @@
 import { useKeyboardEvent } from '@react-hookz/web';
 import {
   addEdge,
-  applyEdgeChanges,
-  applyNodeChanges,
   type Connection,
   Controls,
   type Edge,
-  type EdgeChange,
-  type NodeChange,
+  type EdgeChangeset,
+  type NodeChangeset,
   ReactFlow,
   useReactFlow,
-  useStoreApi,
+  useReactFlowStoreApi,
   type XYPosition,
 } from '@xyflow/react';
 import { type DragEventHandler, useRef, useState } from 'react';
@@ -66,7 +64,7 @@ function Canvas(props: Props) {
 
   const workflow = useWorkflow(workflowId);
 
-  const storeRF = useStoreApi();
+  const { optionsStore, nodesStore } = useReactFlowStoreApi();
   const rfInstance = useReactFlow();
 
   const reactFlowWrapperRef = useRef<HTMLDivElement>(null);
@@ -89,19 +87,19 @@ function Canvas(props: Props) {
   const { setEdges, getNodes, getEdges, addNodes } = rfInstance;
   const cloneNode = useCloneNode();
 
-  function onNodesChange(changes: NodeChange[]) {
-    const newNodes = applyNodeChanges(changes, getNodes());
+  function onNodesChange(changes: NodeChangeset) {
+    const newNodes = changes.applyTo(getNodes());
     const nodeData = getNodesData();
-    storeRF
+    optionsStore
       .getState()
       .setNodes(
         newNodes.map((node) => getNodeWithLabel(node, nodeData.get(node.id))),
       );
   }
 
-  function onEdgesChange(changes: EdgeChange[]) {
-    const newEdges = applyEdgeChanges(changes, getEdges());
-    storeRF.getState().setEdges(newEdges);
+  function onEdgesChange(changes: EdgeChangeset) {
+    const newEdges = changes.applyTo(getEdges());
+    optionsStore.getState().setEdges(newEdges);
   }
 
   const onDragOver: DragEventHandler<HTMLDivElement> = (event) => {
@@ -112,7 +110,6 @@ function Canvas(props: Props) {
   const onDrop: DragEventHandler<HTMLDivElement> = (event) => {
     event.preventDefault();
 
-    const stateRF = storeRF.getState();
     const taskInfo = retrieveTaskInfo(event.dataTransfer);
     if (!taskInfo) {
       return;
@@ -147,7 +144,7 @@ function Canvas(props: Props) {
       }
     }
 
-    const nodesIds = [...stateRF.nodeLookup.keys()];
+    const nodesIds = [...nodesStore.getState().nodeLookup.keys()];
     const newId = generateNewNodeId(task, nodesIds);
 
     const newNode: RFNode = {
@@ -239,6 +236,7 @@ function Canvas(props: Props) {
         <div className={styles.wrapper} ref={reactFlowWrapperRef}>
           {!loadedWorkflowId && <FallbackMessage />}
           <ReactFlow
+            forceColorMode="light"
             fitView
             connectOnClick
             nodesDraggable

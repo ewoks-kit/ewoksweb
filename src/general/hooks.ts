@@ -27,6 +27,9 @@ export function useSaveWorkflow() {
   const resetWorkflowHistory = useWorkflowHistory(
     (state) => state.resetWorkflowHistory,
   );
+  const pushToWorkflowHistory = useWorkflowHistory(
+    (state) => state.pushToWorkflowHistory,
+  );
 
   async function handleSave(): Promise<boolean> {
     // If the workflow does not exist on the server or was imported from disk, open dialog asking the user for a name
@@ -42,18 +45,31 @@ export function useSaveWorkflow() {
       throw new Error('No graph exists to save!');
     }
 
+    const nodes = rfInstance.getNodes();
+    const edges = rfInstance.getEdges();
+    const nodesData = getNodesData();
+    const edgesData = getEdgesData();
+
     await putWorkflow(
       toEwoksWorkflow(
         displayedWorkflowInfo,
-        rfInstance.getNodes(),
-        rfInstance.getEdges(),
-        getNodesData(),
-        getEdgesData(),
+        nodes,
+        edges,
+        nodesData,
+        edgesData,
       ),
     );
     invalidateWorkflowDescriptions();
     invalidateWorkflow(displayedWorkflowInfo.id);
     resetWorkflowHistory();
+    // Add the new workflow to history to act as reference for the next edit
+    pushToWorkflowHistory(
+      nodesData,
+      edgesData,
+      displayedWorkflowInfo,
+      nodes,
+      edges,
+    );
     showSuccessMsg('Graph saved successfully!');
     setStatus('success');
     return true;
