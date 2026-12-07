@@ -52,11 +52,7 @@ function WorkflowDropdown(props: Props) {
       disableClearable
       blurOnSelect
       renderOption={(AutocompleteProps, option) => {
-        return (
-          <li {...AutocompleteProps} key={option.id}>
-            {option.id}
-          </li>
-        );
+        return <li {...AutocompleteProps}>{option.id}</li>;
       }}
       renderInput={(params) => (
         <TextField

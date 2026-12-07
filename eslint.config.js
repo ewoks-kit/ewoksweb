@@ -55,7 +55,6 @@ const config = defineConfig([
       '@eslint-react/naming-convention-ref-name': 'off',
       '@eslint-react/purity': 'off',
       'unicorn/prefer-array-last-methods': 'off',
-      '@eslint-react/jsx-no-key-after-spread': 'off',
       '@typescript-eslint/no-unsafe-argument': 'off',
       'unicorn/prefer-combined-guards': 'off',
     },
