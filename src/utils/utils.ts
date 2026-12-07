@@ -53,7 +53,7 @@ export function calcCommonNodeUiProps(uiProps: EwoksIONodeUiProps) {
 
 export function calcLinkUiProps(
   uiProps: EwoksIONodeUiProps | undefined,
-  linkAttr?: EwoksIOLinkAttributes | undefined,
+  linkAttr?: EwoksIOLinkAttributes,
 ) {
   return {
     ...(linkAttr?.label && { label: linkAttr.label }),

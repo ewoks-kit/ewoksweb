@@ -1,7 +1,6 @@
 import {
-  type Condition,
+  type InputTableRow,
   type DataMapping,
-  type DefaultInput,
   type LinkData,
   type NodeData,
 } from '../../types';
@@ -60,7 +59,7 @@ export function curateEdgeData(
   );
 }
 
-function deleteEmptyLines<T extends Condition | DefaultInput>(
+function deleteEmptyLines<T extends InputTableRow>(
   arrayObjId: T[] | undefined,
 ): T[] | undefined {
   if (!arrayObjId) {
