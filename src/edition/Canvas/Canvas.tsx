@@ -69,7 +69,7 @@ function Canvas(props: Props) {
   const storeRF = useStoreApi();
   const rfInstance = useReactFlow();
 
-  const reactFlowWrapper = useRef<HTMLDivElement>(null);
+  const reactFlowWrapperRef = useRef<HTMLDivElement>(null);
 
   const [addSubworkflowEvent, setSubworkflowEvent] = useState<{
     position: XYPosition;
@@ -236,7 +236,7 @@ function Canvas(props: Props) {
         onClose={() => setSubworkflowEvent(undefined)}
       />
       <div className={styles.root}>
-        <div className={styles.wrapper} ref={reactFlowWrapper}>
+        <div className={styles.wrapper} ref={reactFlowWrapperRef}>
           {!loadedWorkflowId && <FallbackMessage />}
           <ReactFlow
             fitView

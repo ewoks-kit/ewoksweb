@@ -52,7 +52,6 @@ const config = defineConfig([
       '@typescript-eslint/promise-function-async': 'off',
       'unicorn/consistent-conditional-object-spread': 'off',
       'unicorn/prefer-logical-operator-over-ternary': 'off',
-      '@eslint-react/naming-convention-ref-name': 'off',
       '@eslint-react/purity': 'off',
       'unicorn/prefer-array-last-methods': 'off',
       '@typescript-eslint/no-unsafe-argument': 'off',
