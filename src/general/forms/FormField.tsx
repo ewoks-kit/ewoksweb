@@ -1,5 +1,5 @@
 import { type StandardTextFieldProps, TextField, Tooltip } from '@mui/material';
-import { type ReactElement, useMemo, Fragment } from 'react';
+import TooltipWrapper from './TooltipWrapper';
 
 interface Props extends StandardTextFieldProps {
   tooltip?: string;
@@ -8,20 +8,8 @@ interface Props extends StandardTextFieldProps {
 function FormField(props: Props) {
   const { tooltip, ref, ...textFieldProps } = props;
 
-  const Wrapper = useMemo(
-    () =>
-      tooltip
-        ? ({ children }: { children: ReactElement }) => (
-            <Tooltip arrow title={tooltip}>
-              {children}
-            </Tooltip>
-          )
-        : Fragment,
-    [tooltip],
-  );
-
   return (
-    <Wrapper>
+    <TooltipWrapper tooltip={tooltip}>
       <TextField
         ref={ref}
         margin="dense"
@@ -35,7 +23,7 @@ function FormField(props: Props) {
             : {},
         }}
       />
-    </Wrapper>
+    </TooltipWrapper>
   );
 }
 

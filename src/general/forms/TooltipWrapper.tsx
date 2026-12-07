@@ -1,0 +1,21 @@
+import { Tooltip } from '@mui/material';
+import { type ReactElement, type PropsWithChildren } from 'react';
+
+interface Props extends PropsWithChildren {
+  tooltip?: string;
+}
+
+function TooltipWrapper(props: Props) {
+  const { tooltip, children } = props;
+  if (!tooltip) {
+    return children;
+  }
+
+  return (
+    <Tooltip arrow title={tooltip}>
+      {children as ReactElement}
+    </Tooltip>
+  );
+}
+
+export default TooltipWrapper;
