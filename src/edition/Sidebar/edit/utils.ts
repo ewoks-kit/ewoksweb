@@ -1,7 +1,7 @@
 import { type RFMarkerEnd } from '../../../types';
-import { type MarkerEndOption } from './models';
-import { convertRFMarkerEndToEwoks } from '../../../utils/utils';
 import { DEFAULT_LINK_VALUES } from '../../../utils/defaultValues';
+import { convertRFMarkerEndToEwoks } from '../../../utils/utils';
+import { type MarkerEndOption } from './models';
 
 export function markerEndOptionToRF(option: MarkerEndOption): RFMarkerEnd {
   if (option === 'none') {

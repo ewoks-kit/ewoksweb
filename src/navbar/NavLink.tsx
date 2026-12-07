@@ -1,6 +1,7 @@
-import { Link, type LinkProps, useRoute } from 'wouter';
-import styles from './NavBar.module.css';
 import { type PropsWithChildren } from 'react';
+import { Link, type LinkProps, useRoute } from 'wouter';
+
+import styles from './NavBar.module.css';
 
 interface Props {
   href: string;

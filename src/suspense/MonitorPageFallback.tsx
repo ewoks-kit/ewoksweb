@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { getErrorMessage, type FallbackProps } from 'react-error-boundary';
+import { type FallbackProps, getErrorMessage } from 'react-error-boundary';
 
 import styles from './MonitorPageFallback.module.css';
 

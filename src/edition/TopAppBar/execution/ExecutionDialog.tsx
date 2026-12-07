@@ -22,7 +22,7 @@ import { type EngineDropdownOption } from '../models';
 import styles from './ExecutionDialog.module.css';
 import ExecutionOptions from './ExecutionOptions';
 import InputTable from './InputTable';
-import { type ExecutionInputTableRow, EMPTY_INPUT } from './models';
+import { EMPTY_INPUT, type ExecutionInputTableRow } from './models';
 import { execute } from './utils';
 
 interface Props {

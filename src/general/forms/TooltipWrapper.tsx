@@ -1,5 +1,5 @@
 import { Tooltip } from '@mui/material';
-import { type ReactElement, type PropsWithChildren } from 'react';
+import { type PropsWithChildren, type ReactElement } from 'react';
 
 interface Props extends PropsWithChildren {
   tooltip?: string;

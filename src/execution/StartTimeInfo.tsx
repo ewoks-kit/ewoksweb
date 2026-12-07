@@ -1,8 +1,8 @@
 import { Event as EventIcon } from '@mui/icons-material';
+import { useEffect, useState } from 'react';
 import ReactTimeago from 'react-timeago';
 
 import styles from './WorkflowItem.module.css';
-import { useEffect, useState } from 'react';
 
 interface Props {
   time: string;

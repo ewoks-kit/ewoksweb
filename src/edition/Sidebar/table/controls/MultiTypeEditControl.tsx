@@ -1,7 +1,7 @@
 import { FormControl } from '@mui/material';
 import Input from '@mui/material/Input';
 
-import { type RowValue, RowType } from '../../../../types';
+import { RowType, type RowValue } from '../../../../types';
 import BooleanControl from './BooleanControl';
 import EditJsonButton from './EditJsonButton';
 import styles from './MultiTypeEditControl.module.css';

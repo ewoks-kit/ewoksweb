@@ -1,19 +1,19 @@
 import { useKeyboardEvent } from '@react-hookz/web';
 import {
-  type Connection,
-  type Edge,
-  type EdgeChange,
-  type NodeChange,
-  type XYPosition,
   addEdge,
   applyEdgeChanges,
   applyNodeChanges,
+  type Connection,
   Controls,
+  type Edge,
+  type EdgeChange,
+  type NodeChange,
   ReactFlow,
   useReactFlow,
   useStoreApi,
+  type XYPosition,
 } from '@xyflow/react';
-import { type DragEventHandler, useState, useRef } from 'react';
+import { type DragEventHandler, useRef, useState } from 'react';
 
 import { useTasks } from '../../api/tasks';
 import { useWorkflow } from '../../api/workflows';
@@ -34,7 +34,7 @@ import NoteNode from '../nodes/NoteNode';
 import OutputNode from '../nodes/OutputNode';
 import RegularNode from '../nodes/RegularNode';
 import AddSubworkflowDialog from '../TaskDrawer/AddSubworkflowDialog';
-import { getNodeWithLabel, generateNewNodeId } from '../utils';
+import { generateNewNodeId, getNodeWithLabel } from '../utils';
 import styles from './Canvas.module.css';
 import CanvasBackground from './CanvasBackground';
 import FallbackMessage from './FallbackMessage';

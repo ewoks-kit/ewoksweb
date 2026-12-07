@@ -1,6 +1,6 @@
 import {
-  type InputTableRow,
   type DataMapping,
+  type InputTableRow,
   type LinkData,
   type NodeData,
 } from '../../types';

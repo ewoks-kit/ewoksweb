@@ -4,9 +4,9 @@ import { useSearchParams } from 'wouter';
 import useSnackbarStore from '../store/useSnackbarStore';
 import { type WorkflowDescription } from '../types';
 import ConfirmDialog from './ConfirmDialog';
+import { type WorkflowOption } from './models';
 import useQuickOpenStore from './useQuickOpenStore';
 import WorkflowDropdown from './WorkflowDropdown';
-import { type WorkflowOption } from './models';
 
 export default function QuickOpen() {
   const [workflowId, setWorkflowId] = useState('');

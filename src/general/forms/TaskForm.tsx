@@ -1,13 +1,13 @@
 import {
   Alert,
-  FormControl,
-  InputLabel,
   Button,
   Dialog,
   DialogActions,
   DialogContent,
   DialogContentText,
   DialogTitle,
+  FormControl,
+  InputLabel,
   MenuItem,
   Select,
 } from '@mui/material';
@@ -21,7 +21,7 @@ import { type Task } from '../../types';
 import { textForError } from '../../utils';
 import FormField from './FormField';
 import IconDropdown from './IconDropdown';
-import { type TaskFields, TASK_TYPES } from './models';
+import { TASK_TYPES, type TaskFields } from './models';
 import styles from './TaskForm.module.css';
 import { submitTaskFormData } from './utils';
 

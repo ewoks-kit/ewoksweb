@@ -1,4 +1,4 @@
-import { useSuspenseQuery, useQueryClient } from '@tanstack/react-query';
+import { useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 
 import { type Task } from '../types';
 import { getTaskName } from '../utils';
@@ -7,9 +7,9 @@ import { client } from './client';
 import {
   type DeleteResponse,
   type ListResponse,
+  QueryKey,
   type TaskDescriptionsResponse,
   type TaskResponse,
-  QueryKey,
 } from './models';
 
 const TEST_TASKS = new Set([

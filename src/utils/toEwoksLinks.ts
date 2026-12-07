@@ -1,12 +1,12 @@
 import { type EwoksLink } from '../ewoksTypes';
 import { type EdgeWithData } from '../types';
+import { isString } from './typeGuards';
 import {
+  calcDataMapping,
   convertRFMarkerEndToEwoks,
   hasDefinedFields,
-  calcDataMapping,
   notUndefinedValue,
 } from './utils';
-import { isString } from './typeGuards';
 
 function handleRequired(required: boolean | 'auto' | undefined) {
   if (required === undefined || required === 'auto') {

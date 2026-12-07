@@ -1,3 +1,4 @@
+import { MarkerType } from '@xyflow/react';
 import { nanoid } from 'nanoid';
 
 import {
@@ -10,12 +11,11 @@ import {
 import {
   type DataMapping,
   type RFMarkerEnd,
-  type RowValue,
   RowType,
+  type RowValue,
 } from '../types';
 import { DEFAULT_LINK_VALUES } from './defaultValues';
 import { isMarkerType } from './typeGuards';
-import { type EdgeMarkerType, MarkerType } from '@xyflow/react';
 
 export function createDataMappingData(pair: EwoksDataMapping): DataMapping {
   return {

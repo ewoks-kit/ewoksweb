@@ -4,10 +4,10 @@ import { type filterParams } from '../types';
 import { assertDefined } from '../utils/typeGuards';
 import { client } from './client';
 import {
-  type QueuesResponse,
   type EwoksJob,
   type ExecutedJobsResponse,
   QueryKey,
+  type QueuesResponse,
 } from './models';
 
 async function fetchExecutionEvents(

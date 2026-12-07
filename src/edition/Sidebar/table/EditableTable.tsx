@@ -6,8 +6,8 @@ import useSnackbarStore from '../../../store/useSnackbarStore';
 import {
   type InputTableRow,
   type Options,
-  type RowValue,
   RowType,
+  type RowValue,
 } from '../../../types';
 import AddEntryRow from './controls/AddEntryRow';
 import RemoveRowCell from './controls/RemoveRowCell';

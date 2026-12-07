@@ -8,7 +8,6 @@ const config = defineConfig([
   ...createConfig(opts),
   {
     rules: {
-      'simple-import-sort/imports': 'off',
       complexity: 'off',
       'func-style': 'off',
       'no-param-reassign': 'off',
