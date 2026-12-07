@@ -51,7 +51,6 @@ const config = defineConfig([
       '@typescript-eslint/prefer-optional-chain': 'off',
       '@typescript-eslint/promise-function-async': 'off',
       'unicorn/consistent-conditional-object-spread': 'off',
-      '@eslint-react/immutability': 'off',
       '@eslint-react/no-forward-ref': 'off',
       'unicorn/prefer-logical-operator-over-ternary': 'off',
       '@eslint-react/no-missing-component-display-name': 'off',

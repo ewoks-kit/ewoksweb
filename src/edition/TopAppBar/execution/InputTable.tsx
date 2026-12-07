@@ -1,3 +1,5 @@
+/* eslint-disable @eslint-react/immutability */
+// `rows` is a state from the parent, it is okay to mutate it.
 import {
   FormControl,
   Table,

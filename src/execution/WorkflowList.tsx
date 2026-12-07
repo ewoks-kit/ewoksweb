@@ -27,7 +27,7 @@ function WorkflowList(props: Props) {
 
   return (
     <ul className={styles.list}>
-      {jobs
+      {[...jobs]
         .sort(
           (a, b) =>
             new Date(b[0].time).valueOf() - new Date(a[0].time).valueOf(),
