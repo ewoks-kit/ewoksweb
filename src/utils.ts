@@ -27,7 +27,6 @@ import {
   hasMessage,
   hasRequest,
   isEwoksServerErrorResponse,
-  isString,
 } from './utils/typeGuards';
 import { hasDefinedFields } from './utils/utils';
 
@@ -208,28 +207,24 @@ export function loadGraphFromFile(onGraphLoad: (graph: Workflow) => void) {
   return async (file: File) => {
     const { showErrorMsg } = useSnackbarStore.getState();
 
-    const reader = new FileReader();
+    let text: string;
+    try {
+      text = await file.text();
+    } catch {
+      showErrorMsg(
+        'Could not read the file. Please check that the input file is a text file.',
+      );
+      return;
+    }
 
-    reader.onloadend = async () => {
-      const { result } = reader;
+    const newGraph = tryJSONparse(text);
+    if (!newGraph) {
+      showErrorMsg(
+        'Error in JSON structure. See the console for more details.',
+      );
+      return;
+    }
 
-      if (!isString(result)) {
-        showErrorMsg(
-          'Could not read the file. Please check that the input file is a text file.',
-        );
-        return;
-      }
-
-      const newGraph = tryJSONparse(result);
-      if (!newGraph) {
-        showErrorMsg(
-          'Error in JSON structure. See the console for more details.',
-        );
-        return;
-      }
-
-      onGraphLoad(newGraph as Workflow);
-    };
-    reader.readAsText(file);
+    onGraphLoad(newGraph as Workflow);
   };
 }

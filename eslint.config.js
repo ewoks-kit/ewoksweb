@@ -14,7 +14,6 @@ const config = defineConfig([
       'no-param-reassign': 'off',
       'regexp/no-dupe-characters-character-class': 'off',
       'regexp/sort-character-class-elements': 'off',
-      'unicorn/prefer-blob-reading-methods': 'off',
       'unicorn/prefer-global-this': 'off',
       'unicorn/switch-case-braces': 'off',
       '@typescript-eslint/ban-ts-comment': 'off',
