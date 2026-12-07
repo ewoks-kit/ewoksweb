@@ -49,7 +49,9 @@ export default function EditPage() {
     ];
 
     return () => {
-      unsubs.forEach((unsub) => unsub());
+      unsubs.forEach((unsub) => {
+        unsub();
+      });
     };
   }, [handleWorkflowChange, subscribeRFStore]);
 

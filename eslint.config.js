@@ -9,7 +9,6 @@ const config = defineConfig([
   {
     rules: {
       'simple-import-sort/imports': 'off',
-      'array-callback-return': 'off',
       complexity: 'off',
       'func-style': 'off',
       'no-param-reassign': 'off',
