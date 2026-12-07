@@ -42,7 +42,7 @@ function MultilineTextEdge(props: EdgeProps) {
           }}
         >
           {typeof label === 'string' &&
-            // eslint-disable-next-line react/no-array-index-key
+            // eslint-disable-next-line @eslint-react/no-array-index-key
             label.split(',').map((mp, i) => <div key={i}>{mp}</div>)}
         </div>
       </EdgeLabelRenderer>

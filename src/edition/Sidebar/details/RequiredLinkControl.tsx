@@ -16,7 +16,7 @@ function RequiredLinkControl(props: Props) {
       role="radiogroup"
       aria-labelledby="groupLabel"
     >
-      {/* eslint-disable-next-line jsx-a11y/label-has-associated-control*/}
+      {/* eslint-disable-next-line jsx-a11y-x/label-has-associated-control*/}
       <label className={styles.label} id="groupLabel">
         Required
       </label>

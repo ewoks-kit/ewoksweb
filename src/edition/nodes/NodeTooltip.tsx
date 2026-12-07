@@ -11,7 +11,7 @@ function NodeTooltip(props: PropsWithChildren<Props>) {
   const { tooltip, children } = props;
 
   if (!tooltip) {
-    // eslint-disable-next-line react/jsx-no-useless-fragment
+    // eslint-disable-next-line @eslint-react/jsx-no-useless-fragment
     return <>{children}</>;
   }
 
