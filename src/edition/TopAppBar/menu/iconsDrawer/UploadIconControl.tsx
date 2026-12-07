@@ -17,7 +17,7 @@ function UploadIconControl() {
   const showErrorMsg = useSnackbarStore((state) => state.showErrorMsg);
   const invalidateIcons = useInvalidateIcons();
 
-  async function uploadIcon(event: SyntheticEvent<Element, Event>) {
+  async function uploadIcon(event: SyntheticEvent) {
     event.preventDefault();
 
     try {
