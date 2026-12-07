@@ -1,7 +1,7 @@
 import { nanoid } from 'nanoid';
 
 describe('new Task form', () => {
-  let selectedButton: JQuery<HTMLElement>; // Declare a local variable for the button reference
+  let selectedButton: JQuery | undefined; // Declare a local variable for the button reference
   beforeEach(() => {
     cy.loadAppWithoutGraph();
 
