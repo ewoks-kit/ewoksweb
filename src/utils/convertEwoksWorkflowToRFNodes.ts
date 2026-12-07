@@ -46,7 +46,7 @@ export function convertEwoksWorkflowToRFNodes(
       uiProps,
     } = node;
     return {
-      id: id.toString(),
+      id,
       type: task_type,
       data: {
         ewoks_props: {

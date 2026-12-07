@@ -61,8 +61,8 @@ export function toRFEwoksLinks(
           uiProps?.targetHandle ?? ''
         }_${id++}`,
         ...(uiProps?.label && { label: uiProps.label }),
-        source: source.toString(),
-        target: target.toString(),
+        source,
+        target,
         targetHandle: calcTargetHandle(uiProps, sub_target),
         sourceHandle: calcSourceHandle(uiProps, sub_source),
         ...notUndefinedValue(uiProps?.type, 'type'),
