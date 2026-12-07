@@ -14,23 +14,26 @@ import EdgeLabelInput from './EdgeLabelInput';
 import InputTextField from './InputTextField';
 import RequiredLinkControl from './RequiredLinkControl';
 
-export default function LinkDetails(selectedElement: Edge) {
-  const edgeData = useEdgeDataStore((state) =>
-    state.edgesData.get(selectedElement.id),
-  );
+interface LinkDetailsProps {
+  element: Edge;
+}
 
-  assertEdgeDataDefined(edgeData, selectedElement.id);
+export default function LinkDetails(props: LinkDetailsProps) {
+  const { element } = props;
+  const edgeData = useEdgeDataStore((state) => state.edgesData.get(element.id));
+
+  assertEdgeDataDefined(edgeData, element.id);
 
   const mergeEdgeData = useEdgeDataStore((state) => state.mergeEdgeData);
 
   return (
     <>
-      <EdgeLabelInput element={selectedElement} />
+      <EdgeLabelInput element={element} />
       <InputTextField
         label="Comment"
         defaultValue={edgeData.comment}
         onValueSave={(newComment) => {
-          mergeEdgeData(selectedElement.id, { comment: newComment });
+          mergeEdgeData(element.id, { comment: newComment });
         }}
       />
       <section>
@@ -43,7 +46,7 @@ export default function LinkDetails(selectedElement: Edge) {
           </SidebarTooltip>
         </h3>
         <DataMappingComponent
-          element={selectedElement}
+          element={element}
           mapAllData={edgeData.map_all_data}
         />
       </section>
@@ -56,10 +59,7 @@ export default function LinkDetails(selectedElement: Edge) {
             </IconButton>
           </SidebarTooltip>
         </h3>
-        <Conditions
-          element={selectedElement}
-          isOnErrorSelected={edgeData.on_error}
-        />
+        <Conditions element={element} isOnErrorSelected={edgeData.on_error} />
       </section>
       <section>
         <h3 style={sidebarStyle.sectionHeader}>
@@ -77,34 +77,34 @@ export default function LinkDetails(selectedElement: Edge) {
         <SidebarCheckbox
           value={edgeData.map_all_data || false}
           onChange={(checked) =>
-            mergeEdgeData(selectedElement.id, { map_all_data: checked })
+            mergeEdgeData(element.id, { map_all_data: checked })
           }
           label="Map all Data"
         />
         <SidebarCheckbox
           value={edgeData.on_error}
           onChange={(checked) =>
-            mergeEdgeData(selectedElement.id, { on_error: checked })
+            mergeEdgeData(element.id, { on_error: checked })
           }
           label="On Error condition"
         />
         <SidebarCheckbox
           value={edgeData.cache_if_optional}
           onChange={(checked) =>
-            mergeEdgeData(selectedElement.id, { cache_if_optional: checked })
+            mergeEdgeData(element.id, { cache_if_optional: checked })
           }
           label="Cache inputs even if optional"
         />
         <RequiredLinkControl
           value={edgeData.required}
           onChange={(checked) =>
-            mergeEdgeData(selectedElement.id, { required: checked })
+            mergeEdgeData(element.id, { required: checked })
           }
         />
         <section>
           <h3 style={sidebarStyle.sectionHeader}>Link properties</h3>
-          <div className={styles.entry}>Source: {selectedElement.source}</div>
-          <div className={styles.entry}>Target: {selectedElement.target}</div>
+          <div className={styles.entry}>Source: {element.source}</div>
+          <div className={styles.entry}>Target: {element.target}</div>
           {edgeData.sub_target && (
             <div className={styles.entry}>
               Sub_target: {edgeData.sub_target}

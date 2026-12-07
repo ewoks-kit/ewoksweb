@@ -50,7 +50,6 @@ const config = defineConfig([
       '@typescript-eslint/non-nullable-type-assertion-style': 'off',
       '@typescript-eslint/prefer-optional-chain': 'off',
       '@typescript-eslint/promise-function-async': 'off',
-      '@eslint-react/kit/no-direct-access-props': 'off',
       'unicorn/consistent-conditional-object-spread': 'off',
       '@eslint-react/immutability': 'off',
       'unicorn/consistent-destructuring': 'off',

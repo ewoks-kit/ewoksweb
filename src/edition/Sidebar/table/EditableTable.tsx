@@ -34,8 +34,8 @@ function EditableTable(props: EditableTableProps) {
     nameOptions,
     disable,
     onRowAdd,
+    valuesChanged,
   } = props;
-
   const showErrorMsg = useSnackbarStore((state) => state.showErrorMsg);
 
   function handleNameChange(newName: string | number, row: InputTableRow) {
@@ -52,7 +52,7 @@ function EditableTable(props: EditableTableProps) {
       }
       return rowe;
     });
-    props.valuesChanged(newRows);
+    valuesChanged(newRows);
   }
 
   function handleValueChange(newValue: RowValue, row: InputTableRow) {
@@ -64,7 +64,7 @@ function EditableTable(props: EditableTableProps) {
       }
       return rowe;
     });
-    props.valuesChanged(newRows);
+    valuesChanged(newRows);
   }
 
   function onDelete(id: string) {
@@ -72,7 +72,7 @@ function EditableTable(props: EditableTableProps) {
       return row.rowId !== id;
     });
 
-    props.valuesChanged(newRows);
+    valuesChanged(newRows);
   }
 
   function handleRowTypeChange(newType: RowType, row: InputTableRow) {
@@ -89,7 +89,7 @@ function EditableTable(props: EditableTableProps) {
       return rowe;
     });
 
-    props.valuesChanged(newRows);
+    valuesChanged(newRows);
   }
 
   return (

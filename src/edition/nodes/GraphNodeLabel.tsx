@@ -12,12 +12,11 @@ interface Props {
 }
 
 function GraphNodeLabel(props: Props) {
-  const { graphId } = props;
+  const { graphId, label: rawLabel } = props;
   const workflowIds = useWorkflowIds();
   const showErrorMsg = useSnackbarStore((state) => state.showErrorMsg);
 
-  const label = props.label || formatId(graphId);
-
+  const label = rawLabel || formatId(graphId);
   const graphNotFound = !workflowIds.has(graphId);
 
   useEffect(() => {

@@ -18,7 +18,12 @@ import styles from './EditLinkStyle.module.css';
 import MarkerEndControl from './MarkerEndControl';
 import { colorToRFEdgeStyle } from './utils';
 
-export default function EditLinkStyle(element: Edge) {
+interface EditLinkStyleProps {
+  element: Edge;
+}
+
+export default function EditLinkStyle(props: EditLinkStyleProps) {
+  const { element } = props;
   const { setEdges, getEdges } = useReactFlow();
   const updateEdge = useUpdateEdge();
 
