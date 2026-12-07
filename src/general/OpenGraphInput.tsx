@@ -1,4 +1,4 @@
-import { type ChangeEvent, type ForwardedRef, forwardRef } from 'react';
+import { type ChangeEvent, type Ref } from 'react';
 
 import { type Workflow } from '../ewoksTypes';
 import { loadGraphFromFile as graphFromFileLoader } from '../utils';
@@ -6,30 +6,29 @@ import { loadGraphFromFile as graphFromFileLoader } from '../utils';
 interface Props {
   onGraphLoad: (graph: Workflow) => void;
   label: string;
+  ref?: Ref<HTMLInputElement>;
 }
 
-const OpenGraphInput = forwardRef(
-  (props: Props, ref: ForwardedRef<HTMLInputElement>) => {
-    const { onGraphLoad, label } = props;
-    const loadGraph = graphFromFileLoader(onGraphLoad);
+function OpenGraphInput(props: Props) {
+  const { onGraphLoad, label, ref } = props;
+  const loadGraph = graphFromFileLoader(onGraphLoad);
 
-    return (
-      <input
-        ref={ref}
-        style={{ display: 'none' }}
-        aria-label={label}
-        type="file"
-        onChange={(e: ChangeEvent<HTMLInputElement>) => {
-          const file = e.target.files?.[0];
-          if (!file) {
-            return;
-          }
+  return (
+    <input
+      ref={ref}
+      style={{ display: 'none' }}
+      aria-label={label}
+      type="file"
+      onChange={(e: ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0];
+        if (!file) {
+          return;
+        }
 
-          loadGraph(file);
-        }}
-      />
-    );
-  },
-);
+        loadGraph(file);
+      }}
+    />
+  );
+}
 
 export default OpenGraphInput;

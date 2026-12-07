@@ -1,12 +1,12 @@
 import { type StandardTextFieldProps, TextField, Tooltip } from '@mui/material';
-import { type ReactElement, useMemo, forwardRef, Fragment } from 'react';
+import { type ReactElement, useMemo, Fragment } from 'react';
 
 interface Props extends StandardTextFieldProps {
   tooltip?: string;
 }
 
-const FormField = forwardRef<HTMLDivElement, Props>((props, ref) => {
-  const { tooltip, ...textFieldProps } = props;
+function FormField(props: Props) {
+  const { tooltip, ref, ...textFieldProps } = props;
 
   const Wrapper = useMemo(
     () =>
@@ -37,6 +37,6 @@ const FormField = forwardRef<HTMLDivElement, Props>((props, ref) => {
       />
     </Wrapper>
   );
-});
+}
 
 export default FormField;
