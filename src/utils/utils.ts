@@ -90,11 +90,15 @@ export function hasDefinedFields(obj: object | null | undefined): boolean {
   }
 
   return (Object.values(obj) as unknown[]).some((value) => {
-    return typeof value === 'object'
-      ? hasDefinedFields(value)
-      : typeof value === 'string'
-        ? value.length > 0
-        : true;
+    if (typeof value === 'object') {
+      return hasDefinedFields(value);
+    }
+
+    if (typeof value === 'string') {
+      return value.length > 0;
+    }
+
+    return true;
   });
 }
 

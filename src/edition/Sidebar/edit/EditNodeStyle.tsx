@@ -78,11 +78,7 @@ export default function EditNodeStyle(props: Props) {
           <div style={{ display: 'flex', flexWrap: 'wrap' }}>
             <SidebarCheckbox
               className={styles.withImage}
-              value={
-                nodeData.ui_props.withImage === undefined
-                  ? true
-                  : !!nodeData.ui_props.withImage
-              }
+              value={nodeData.ui_props.withImage ?? true}
               onChange={withImageChanged}
               label="With image"
             />
