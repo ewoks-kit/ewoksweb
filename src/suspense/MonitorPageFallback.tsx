@@ -6,11 +6,7 @@ import styles from './MonitorPageFallback.module.css';
 function MonitorPageFallback(props: FallbackProps) {
   const { error } = props;
 
-  if (
-    axios.isAxiosError(error) &&
-    error.response &&
-    error.response.status === 500
-  ) {
+  if (axios.isAxiosError(error) && error.response?.status === 500) {
     return (
       <div className={styles.fallback}>
         <p>
