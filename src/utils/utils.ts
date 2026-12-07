@@ -139,7 +139,10 @@ export function getValueAndType(value: unknown): {
     return { type: RowType.Number, value };
   }
 
-  return { type: RowType.String, value: String(value) };
+  return {
+    type: RowType.String,
+    value: typeof value === 'string' ? value : JSON.stringify(value),
+  };
 }
 
 export function convertEwoksMarkerEndToRF(

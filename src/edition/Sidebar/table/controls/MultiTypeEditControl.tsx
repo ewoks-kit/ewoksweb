@@ -42,7 +42,7 @@ function MultiTypeEditControl(props: Props) {
     <FormControl variant="standard" fullWidth>
       <Input
         disabled={disable}
-        value={String(value)}
+        value={typeof value === 'string' ? value : JSON.stringify(value)}
         type="text"
         onChange={(e) => onChange(e.target.value)}
         className={styles.input}
