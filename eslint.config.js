@@ -15,7 +15,6 @@ const config = defineConfig([
       'regexp/sort-alternatives': 'off',
       'regexp/no-dupe-characters-character-class': 'off',
       'regexp/no-super-linear-move': 'off',
-      'regexp/no-unused-capturing-group': 'off',
       'regexp/sort-character-class-elements': 'off',
       'unicorn/prefer-blob-reading-methods': 'off',
       'unicorn/prefer-global-this': 'off',

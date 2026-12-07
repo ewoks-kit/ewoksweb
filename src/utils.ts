@@ -195,7 +195,7 @@ function tryJSONparse(str: string): unknown {
   } catch (error) {
     try {
       // If the error was due to a NaN/Infinity, try to replace it by strings
-      return JSON.parse(str.replaceAll(/(NaN|-?Infinity)/gu, '"$&"'));
+      return JSON.parse(str.replaceAll(/NaN|-?Infinity/gu, '"$&"'));
     } catch {
       /* eslint no-console: ["error", { allow: ["warn", "error"] }] */
       console.warn(error);
