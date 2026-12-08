@@ -6,27 +6,15 @@ import { forwardRef, useEffect } from 'react';
 import { useWorkflowDescriptionsDLE } from '../api/workflows';
 import commonStrings from '../commonStrings.json';
 import useSnackbarStore from '../store/useSnackbarStore';
-import type { WorkflowDescription } from '../types';
 import { textForError } from '../utils';
 import type { WorkflowOption } from './models';
 import styles from './WorkflowDropdown.module.css';
+import { isWorkflowOption, sortByCategory } from './utils';
 
 interface Props {
-  onChange: (input: WorkflowDescription) => void;
+  onChange: (input: WorkflowOption) => void;
   category?: string;
   label?: string;
-}
-
-function sortByCategory(descriptions: WorkflowDescription[]): WorkflowOption[] {
-  return descriptions
-    .map((desc) => ({
-      ...desc,
-      category: desc.category || 'No category',
-    }))
-    .sort(
-      (a, b) =>
-        a.category.localeCompare(b.category) || a.id.localeCompare(b.id),
-    );
 }
 
 function WorkflowDropdown(props: Props, ref: Ref<HTMLElement>) {
@@ -56,7 +44,9 @@ function WorkflowDropdown(props: Props, ref: Ref<HTMLElement>) {
       autoHighlight
       loading={isLoading}
       options={options}
-      isOptionEqualToValue={(option, selected) => option.id === selected.id}
+      isOptionEqualToValue={(option, selected) =>
+        isWorkflowOption(selected) && option.id === selected.id
+      }
       getOptionLabel={(option) => option.id}
       groupBy={(option) => option.category}
       disableClearable
@@ -97,7 +87,11 @@ function WorkflowDropdown(props: Props, ref: Ref<HTMLElement>) {
       )}
       // @ts-expect-error
       value={null} // prevent value from ever being set (to deal with re-opening the currently-opened workflow)
-      onChange={(_, newValue) => onChange(newValue)}
+      onChange={(_, newValue) => {
+        if (isWorkflowOption(newValue)) {
+          onChange(newValue);
+        }
+      }}
     />
   );
 }
