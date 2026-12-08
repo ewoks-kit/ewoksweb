@@ -8,7 +8,6 @@ const config = defineConfig([
   ...createConfig(opts),
   {
     rules: {
-      complexity: 'off',
       'no-param-reassign': 'off',
       'regexp/no-dupe-characters-character-class': 'off',
       'regexp/sort-character-class-elements': 'off',
