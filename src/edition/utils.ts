@@ -9,18 +9,14 @@ export const GRAPH_OUTPUT_ICON = 'graphOutput.svg';
 function getPrefix(task: Task): string {
   const { task_type } = task;
   switch (task_type) {
-    case 'graphInput': {
+    case 'graphInput':
       return 'In';
-    }
-    case 'graphOutput': {
+    case 'graphOutput':
       return 'Out';
-    }
-    case 'note': {
+    case 'note':
       return 'Note';
-    }
-    default: {
+    default:
       return getTaskName(task);
-    }
   }
 }
 
