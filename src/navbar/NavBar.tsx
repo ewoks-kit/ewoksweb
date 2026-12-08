@@ -1,11 +1,11 @@
 import { Link, useSearchParams } from 'wouter';
+import { useHistoryState } from 'wouter/use-browser-location';
 
 import useWorkflowStore from '../store/useWorkflowStore';
-import styles from './NavBar.module.css';
-import useNavBarElementStore from './useNavBarElementStore';
-import { useHistoryState } from 'wouter/use-browser-location';
-import NavLink from './NavLink';
 import { isString } from '../utils/typeGuards';
+import styles from './NavBar.module.css';
+import NavLink from './NavLink';
+import useNavBarElementStore from './useNavBarElementStore';
 
 function NavBar() {
   const state = useHistoryState();

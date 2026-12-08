@@ -9,7 +9,7 @@ import {
 } from '@mui/material';
 
 import useNodeDataStore from '../../../store/useNodeDataStore';
-import { type Options, type RowValue, RowType } from '../../../types';
+import { type Options, RowType, type RowValue } from '../../../types';
 import { assertDefined } from '../../../utils/typeGuards';
 import RemoveRowButton from '../../Sidebar/table/controls/RemoveRowButton';
 import TypeSelectCell from '../../Sidebar/table/controls/TypeSelectCell';

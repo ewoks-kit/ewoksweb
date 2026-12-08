@@ -1,5 +1,8 @@
+import { useEventListener } from '@react-hookz/web';
 import { useReactFlow } from '@xyflow/react';
 import { type RefCallback, useCallback, useState } from 'react';
+import { type Path } from 'wouter';
+import { type navigate, useBrowserLocation } from 'wouter/use-browser-location';
 
 import { useNodesIds, useWorkflowHasChanges } from '../store/graph-hooks';
 import useNodeDataStore from '../store/useNodeDataStore';
@@ -7,9 +10,6 @@ import { type RFNode } from '../types';
 import { getNodeData } from '../utils';
 import { assertDefined, assertNodeDataDefined } from '../utils/typeGuards';
 import { generateNewNodeId } from './utils';
-import { type navigate, useBrowserLocation } from 'wouter/use-browser-location';
-import { type Path } from 'wouter';
-import { useEventListener } from '@react-hookz/web';
 
 export function useLocationWithWarningPrompt(): [Path, typeof navigate] {
   const [location, setLocation] = useBrowserLocation();

@@ -7,8 +7,8 @@ import commonStrings from '../commonStrings.json';
 import useSnackbarStore from '../store/useSnackbarStore';
 import { textForError } from '../utils';
 import { type WorkflowOption } from './models';
-import styles from './WorkflowDropdown.module.css';
 import { isWorkflowOption, sortByCategory } from './utils';
+import styles from './WorkflowDropdown.module.css';
 
 interface Props {
   onChange: (input: WorkflowOption) => void;

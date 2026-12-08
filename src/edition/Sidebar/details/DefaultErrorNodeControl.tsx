@@ -5,7 +5,6 @@ import { DEFAULT_NODE_VALUES } from '../../../utils/defaultValues';
 import { assertNodeDataDefined } from '../../../utils/typeGuards';
 import SidebarCheckbox from '../SidebarCheckbox';
 import NodeDataMapping from '../table/NodeDataMapping';
-
 import styles from './DefaultErrorNodeControl.module.css';
 
 export default function DefaultErrorNodeControl(props: { nodeId: string }) {

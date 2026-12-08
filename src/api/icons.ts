@@ -1,5 +1,5 @@
+import { useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import path from 'path-browserify';
-import { useSuspenseQuery, useQueryClient } from '@tanstack/react-query';
 
 import { type Icon } from '../types';
 import { assertDefined } from '../utils/typeGuards';

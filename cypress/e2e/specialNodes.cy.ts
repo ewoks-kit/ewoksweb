@@ -92,7 +92,7 @@ it('Saves special nodes', () => {
       expectedWorkflow,
       (_, __, key) => (key === 'position' ? true : undefined),
     );
-    expect(bodyIsEqualToExpected).to.be.true;
+    expect(bodyIsEqualToExpected).to.equal(true);
 
     req.reply({});
   });

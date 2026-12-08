@@ -1,4 +1,4 @@
-import { type SvgIcon, ListItemIcon } from '@mui/material';
+import { ListItemIcon, type SvgIcon } from '@mui/material';
 
 import styles from './ActionMenu.module.css';
 

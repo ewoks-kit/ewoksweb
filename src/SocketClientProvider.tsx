@@ -1,11 +1,11 @@
 import { useQueryClient } from '@tanstack/react-query';
 import {
-  type PropsWithChildren,
-  useEffect,
   createContext,
+  type PropsWithChildren,
   useContext,
+  useEffect,
 } from 'react';
-import { type Socket, io } from 'socket.io-client';
+import { io, type Socket } from 'socket.io-client';
 
 import { type EwoksJob, QueryKey } from './api/models';
 import { type EwoksEvent } from './ewoksTypes';

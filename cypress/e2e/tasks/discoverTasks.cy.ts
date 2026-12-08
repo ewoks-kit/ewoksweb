@@ -57,6 +57,6 @@ it('discovers tasks from the current Python env', () => {
   cy.findByRole('button', { name: 'Discover' }).click();
 
   cy.findByRole('alert', { hidden: true }).should(($elem) => {
-    expect($elem.text()).to.match(/\d+ tasks imported/);
+    expect($elem.text()).to.match(/\b\d+ tasks imported/);
   });
 });

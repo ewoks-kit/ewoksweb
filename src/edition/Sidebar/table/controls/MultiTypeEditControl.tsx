@@ -1,7 +1,7 @@
 import { FormControl } from '@mui/material';
 import Input from '@mui/material/Input';
 
-import { type RowValue, RowType } from '../../../../types';
+import { RowType, type RowValue } from '../../../../types';
 import BooleanControl from './BooleanControl';
 import EditJsonButton from './EditJsonButton';
 import styles from './MultiTypeEditControl.module.css';
@@ -42,7 +42,7 @@ function MultiTypeEditControl(props: Props) {
     <FormControl variant="standard" fullWidth>
       <Input
         disabled={disable}
-        value={String(value)}
+        value={typeof value === 'string' ? value : JSON.stringify(value)}
         type="text"
         onChange={(e) => onChange(e.target.value)}
         className={styles.input}

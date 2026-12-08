@@ -5,7 +5,7 @@ export function formatId(id: string): string {
     return id;
   }
 
-  return id.split('.').pop() as string;
+  return id.split('.').pop() ?? id;
 }
 
 export function sortByPosition(

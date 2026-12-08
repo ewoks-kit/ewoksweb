@@ -1,10 +1,10 @@
 import {
-  type SelectChangeEvent,
   Button,
   FormControl,
   InputLabel,
   MenuItem,
   Select,
+  type SelectChangeEvent,
 } from '@mui/material';
 import { type Edge, useReactFlow } from '@xyflow/react';
 

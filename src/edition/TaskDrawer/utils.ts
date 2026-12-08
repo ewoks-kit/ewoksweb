@@ -1,4 +1,4 @@
-import { type Node, type XYPosition, Position } from '@xyflow/react';
+import { type Node, Position, type XYPosition } from '@xyflow/react';
 
 import { type EwoksIONode, type Workflow } from '../../ewoksTypes';
 import { type NodeData, type RFNode } from '../../types';

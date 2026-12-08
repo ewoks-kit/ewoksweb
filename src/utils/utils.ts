@@ -1,3 +1,4 @@
+import { MarkerType } from '@xyflow/react';
 import { nanoid } from 'nanoid';
 
 import {
@@ -10,12 +11,11 @@ import {
 import {
   type DataMapping,
   type RFMarkerEnd,
-  type RowValue,
   RowType,
+  type RowValue,
 } from '../types';
 import { DEFAULT_LINK_VALUES } from './defaultValues';
 import { isMarkerType } from './typeGuards';
-import { type EdgeMarkerType, MarkerType } from '@xyflow/react';
 
 export function createDataMappingData(pair: EwoksDataMapping): DataMapping {
   return {
@@ -53,7 +53,7 @@ export function calcCommonNodeUiProps(uiProps: EwoksIONodeUiProps) {
 
 export function calcLinkUiProps(
   uiProps: EwoksIONodeUiProps | undefined,
-  linkAttr?: EwoksIOLinkAttributes | undefined,
+  linkAttr?: EwoksIOLinkAttributes,
 ) {
   return {
     ...(linkAttr?.label && { label: linkAttr.label }),
@@ -139,7 +139,10 @@ export function getValueAndType(value: unknown): {
     return { type: RowType.Number, value };
   }
 
-  return { type: RowType.String, value: String(value) };
+  return {
+    type: RowType.String,
+    value: typeof value === 'string' ? value : JSON.stringify(value),
+  };
 }
 
 export function convertEwoksMarkerEndToRF(

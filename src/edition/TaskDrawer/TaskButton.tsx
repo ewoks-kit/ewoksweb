@@ -1,4 +1,5 @@
 import { type ReactElement } from 'react';
+
 import { type TaskInfo } from '../Canvas/models';
 import { attachTaskInfo } from '../Canvas/utils';
 import styles from './TaskButton.module.css';

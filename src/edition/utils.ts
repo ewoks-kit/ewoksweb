@@ -1,4 +1,5 @@
 import { type Node } from '@xyflow/react';
+
 import { type NodeData, type Task } from '../types';
 import { getTaskName } from '../utils';
 

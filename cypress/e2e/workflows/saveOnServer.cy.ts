@@ -400,7 +400,7 @@ it('saves default inputs with the correct type', () => {
       { name: 0, value: 0 },
     ]);
 
-    return req.reply({});
+    req.reply({});
   }).as('saveRequest');
 
   cy.saveNewWorkflow(nanoid());

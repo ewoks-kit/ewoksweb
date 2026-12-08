@@ -1,4 +1,4 @@
-import { type SvgIcon, ListItemText, MenuItem } from '@mui/material';
+import { ListItemText, MenuItem, type SvgIcon } from '@mui/material';
 import { type PropsWithChildren } from 'react';
 
 import KeyStrokeHint from '../../KeyStrokeHint';
