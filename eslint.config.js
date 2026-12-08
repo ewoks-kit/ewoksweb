@@ -8,8 +8,6 @@ const config = defineConfig([
   ...createConfig(opts),
   {
     rules: {
-      'regexp/no-dupe-characters-character-class': 'off',
-      'regexp/sort-character-class-elements': 'off',
       'unicorn/prefer-global-this': 'off',
       '@typescript-eslint/ban-ts-comment': 'off',
       '@typescript-eslint/explicit-module-boundary-types': 'off',
