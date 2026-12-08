@@ -33,7 +33,7 @@ function NodeInfo(props: Props) {
       </h3>
       <TaskIdentifier nodeData={nodeData} nodeId={nodeId} />
       <TaskProperty label="Node Id" value={nodeId} />
-      <TaskProperty label="Task Type" value={nodeData.task_props.task_type} />
+      <TaskProperty label="Task Type" value={task_props.task_type} />
       {ewoks_props.task_generator && (
         <TaskProperty label="Generator" value={ewoks_props.task_generator} />
       )}

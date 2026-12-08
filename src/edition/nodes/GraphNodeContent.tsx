@@ -34,7 +34,7 @@ function GraphNodeContent(props: NodeProps) {
         />
         {withImage && (
           <SuspenseBoundary>
-            <NodeIcon nodeId={id} icon={nodeData.ui_props.icon} />
+            <NodeIcon nodeId={id} icon={uiProps.icon} />
           </SuspenseBoundary>
         )}
         {inputs.length === 0 ? (

@@ -7,10 +7,9 @@ interface Props {
 }
 
 function NodeLabel(props: Props) {
-  const { id } = props;
-  const label = props.label || formatId(id);
+  const { id, label } = props;
 
-  return <div className={styles.content}>{label}</div>;
+  return <div className={styles.content}>{label || formatId(id)}</div>;
 }
 
 export default NodeLabel;

@@ -26,7 +26,7 @@ function TaskItem(props: Props) {
   } = props;
   const { task_identifier, icon, task_type, category } = task;
 
-  const isSelected = selectedTaskId === task.task_identifier;
+  const isSelected = selectedTaskId === task_identifier;
   const isEditable = category !== 'General';
 
   return (
@@ -40,7 +40,7 @@ function TaskItem(props: Props) {
             icon,
           }}
           label={getTaskName(task)}
-          onClick={() => onTaskSelection(task.task_identifier)}
+          onClick={() => onTaskSelection(task_identifier)}
           icon={() =>
             CustomIcon ? (
               <CustomIcon fontSize="large" />

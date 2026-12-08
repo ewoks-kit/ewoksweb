@@ -43,7 +43,7 @@ function RegularNode(props: NodeProps) {
         <NodeLabel id={id} label={label} />
         {withImage && (
           <SuspenseBoundary>
-            <NodeIcon nodeId={id} icon={nodeData.ui_props.icon} />
+            <NodeIcon nodeId={id} icon={uiProps.icon} />
           </SuspenseBoundary>
         )}
       </NodeTooltip>

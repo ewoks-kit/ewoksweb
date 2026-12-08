@@ -89,12 +89,16 @@ export function hasDefinedFields(obj: object | null | undefined): boolean {
     return false;
   }
 
-  return Object.values(obj).some((value) => {
-    return typeof value === 'object'
-      ? hasDefinedFields(value)
-      : typeof value === 'string'
-        ? value.length > 0
-        : true;
+  return (Object.values(obj) as unknown[]).some((value) => {
+    if (typeof value === 'object') {
+      return hasDefinedFields(value);
+    }
+
+    if (typeof value === 'string') {
+      return value.length > 0;
+    }
+
+    return true;
   });
 }
 

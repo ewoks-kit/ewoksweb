@@ -3,7 +3,6 @@ import { type Edge, type Node } from '@xyflow/react';
 import { fetchWorkflow } from './api/workflows';
 import { curateEdgeData, curateNodeData } from './edition/TopAppBar/utils';
 import { type EwoksNode, type GraphDetails, type Workflow } from './ewoksTypes';
-import { enrichWithData } from './general/forms/utils';
 import orange3 from './images/orange3.png';
 import useEdgeDataStore from './store/useEdgeDataStore';
 import useNodeDataStore from './store/useNodeDataStore';
@@ -24,6 +23,7 @@ import {
 import { toEwoksLinks } from './utils/toEwoksLinks';
 import { toEwoksNodes } from './utils/toEwoksNodes';
 import {
+  assertDefined,
   hasMessage,
   hasRequest,
   isEwoksServerErrorResponse,
@@ -50,6 +50,16 @@ export async function getSubgraphs(nodes: EwoksNode[]): Promise<Workflow[]> {
     console.log('AXIOS ERROR', error);
     return [];
   }
+}
+
+function enrichWithData<T extends Node | Edge>(
+  element: T,
+  dataContainer: Map<string, T extends Node ? NodeData : LinkData>,
+) {
+  const data = dataContainer.get(element.id);
+  assertDefined(data);
+
+  return { ...element, data };
 }
 
 export function toEwoksWorkflow(

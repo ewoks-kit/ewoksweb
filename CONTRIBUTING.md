@@ -129,3 +129,8 @@ sphinx-autobuild doc build/sphinx/html
 ```
 
 The dynamic build will then be served on http://127.0.0.1:8000/.
+
+## Code style
+
+When writing React components, destructure `props` in the body, not when
+defining the argument.

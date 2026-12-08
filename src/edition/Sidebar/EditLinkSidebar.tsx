@@ -21,9 +21,9 @@ function EditLinkSidebar(props: Props) {
           <LinkSidebarMenuItems link={link} onSelection={onClose} />
         )}
       />
-      <LinkDetails key={link.id} {...link} />
+      <LinkDetails key={link.id} element={link} />
       <h3 style={sidebarStyle.sectionHeader}>Appearance</h3>
-      <EditLinkStyle key={link.id} {...link} />
+      <EditLinkStyle key={link.id} element={link} />
     </>
   );
 }

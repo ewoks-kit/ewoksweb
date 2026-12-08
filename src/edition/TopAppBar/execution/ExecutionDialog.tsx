@@ -86,6 +86,8 @@ export default function ExecutionDialog(props: Props) {
             <Table>
               <TableBody>
                 <AddEntryRow
+                  // False positive: `inputRows` is a state generated through useMap
+                  // eslint-disable-next-line @eslint-react/immutability
                   onClick={() => inputRows.set(nanoid(), EMPTY_INPUT)}
                   colSpan={4}
                 />

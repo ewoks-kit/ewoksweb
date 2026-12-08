@@ -8,10 +8,7 @@ function Traceback(props: Props) {
   const { traceback } = props;
 
   // The last line of the traceback is generally the error originally encountered
-  const lastLine = traceback
-    .split('\n')
-    .reverse()
-    .find((line) => line.trim() !== '');
+  const lastLine = traceback.split('\n').findLast((line) => line.trim() !== '');
 
   return (
     <div className={styles.container}>

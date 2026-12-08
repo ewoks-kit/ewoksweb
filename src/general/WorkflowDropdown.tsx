@@ -1,6 +1,6 @@
 import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
 import { Autocomplete, CircularProgress, TextField } from '@mui/material';
-import { type Ref, forwardRef, useEffect } from 'react';
+import { type Ref, useEffect } from 'react';
 
 import { useWorkflowDescriptionsDLE } from '../api/workflows';
 import commonStrings from '../commonStrings.json';
@@ -14,10 +14,11 @@ interface Props {
   onChange: (input: WorkflowOption) => void;
   category?: string;
   label?: string;
+  ref?: Ref<HTMLElement>;
 }
 
-function WorkflowDropdown(props: Props, ref: Ref<HTMLElement>) {
-  const { onChange, category, label = 'Quick open' } = props;
+function WorkflowDropdown(props: Props) {
+  const { onChange, category, label = 'Quick open', ref } = props;
 
   const showErrorMsg = useSnackbarStore((state) => state.showErrorMsg);
 
@@ -51,11 +52,7 @@ function WorkflowDropdown(props: Props, ref: Ref<HTMLElement>) {
       disableClearable
       blurOnSelect
       renderOption={(AutocompleteProps, option) => {
-        return (
-          <li {...AutocompleteProps} key={option.id}>
-            {option.id}
-          </li>
-        );
+        return <li {...AutocompleteProps}>{option.id}</li>;
       }}
       renderInput={(params) => (
         <TextField
@@ -95,4 +92,4 @@ function WorkflowDropdown(props: Props, ref: Ref<HTMLElement>) {
   );
 }
 
-export default forwardRef(WorkflowDropdown);
+export default WorkflowDropdown;
