@@ -81,8 +81,8 @@ function WorkflowDropdown(props: Props) {
           }}
         />
       )}
-      // @ts-expect-error
-      value={null} // prevent value from ever being set (to deal with re-opening the currently-opened workflow)
+      // @ts-expect-error -- prevent value from ever being set (to deal with re-opening the currently-opened workflow)
+      value={null}
       onChange={(_, newValue) => {
         if (isWorkflowOption(newValue)) {
           onChange(newValue);
