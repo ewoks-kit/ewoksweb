@@ -60,6 +60,7 @@ const DATA_TRANSFER_TASK_TYPE = 'ewoks/task';
 
 export function attachTaskInfo(dataTransfer: DataTransfer, taskInfo: TaskInfo) {
   dataTransfer.setData(DATA_TRANSFER_TASK_TYPE, JSON.stringify(taskInfo));
+  // eslint-disable-next-line no-param-reassign -- DOM API requires mutation
   dataTransfer.effectAllowed = 'move';
 }
 

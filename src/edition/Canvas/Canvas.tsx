@@ -104,6 +104,7 @@ function Canvas(props: Props) {
 
   function onDragOver(event: DragEvent<HTMLDivElement>) {
     event.preventDefault();
+    // eslint-disable-next-line no-param-reassign -- DOM API requires mutation
     event.dataTransfer.dropEffect = 'move';
   }
 
