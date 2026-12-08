@@ -1,6 +1,8 @@
 import { type Edge, type Node } from '@xyflow/react';
+import { HttpStatusCode, isAxiosError } from 'axios';
 
 import { fetchWorkflow } from './api/workflows';
+import { authEnabled } from './config';
 import { curateEdgeData, curateNodeData } from './edition/TopAppBar/utils';
 import { type EwoksNode, type GraphDetails, type Workflow } from './ewoksTypes';
 import orange3 from './images/orange3.png';
@@ -97,6 +99,18 @@ export function findImage(img: string | undefined, allIcons: Icon[]): string {
 export function textForError(error: unknown, alternative: string): string {
   if (isEwoksServerErrorResponse(error)) {
     return error.response.data.message;
+  }
+
+  if (
+    isAxiosError(error) &&
+    error.response?.status === HttpStatusCode.Unauthorized
+  ) {
+    const msg = 'Unable to authenticate!';
+    if (!authEnabled) {
+      return `${msg} Authentication is not enabled on ewoksweb while it is enabled on ewoksserver. Check both configurations.`;
+    }
+
+    return `${msg} Check your login and password.`;
   }
 
   // The request was made but no response was received

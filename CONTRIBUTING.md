@@ -29,6 +29,11 @@ different version of the `ewoksserver` API. Ex:
 - `/api/v1`: requests the latest v1.x version
 - `/api/v1.0.0`: requests a specific version (`1.0.0` in this case)
 
+The env variable `VITE_SERVER_AUTH_ENABLED` must match the `enabled` field of
+the `AUTH` setting of `ewoksserver`. It defaults to `false` (no login page). Set
+it to `true` when the server runs with authentication enabled. It is read at
+build time.
+
 ## Cypress tests
 
 To run Cypress tests, the `ewoksweb` instance must be running (`pnpm start`) and

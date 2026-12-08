@@ -8,6 +8,7 @@ import { ActionMenuContext } from './ActionMenuContext';
 import DeleteMenuItem from './DeleteMenuItem';
 import DownloadMenuItem from './DownloadMenuItem';
 import ExecutionMenuItem from './ExecutionMenuItem';
+import LogoutMenuItem from './LogoutMenuItem';
 import NewTaskMenuItem from './NewTaskMenuItem';
 import OpenDrawerMenuItem from './OpenDrawerMenuItem';
 import OpenNewWorkflowMenuItem from './OpenNewWorkflowMenuItem';
@@ -70,6 +71,7 @@ export default function OpenActionMenuButton() {
           <DeleteMenuItem />
           <OpenDrawerMenuItem />
           <NewTaskMenuItem />
+          <LogoutMenuItem />
         </ActionMenuContext>
       </Menu>
     </div>
