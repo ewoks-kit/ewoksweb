@@ -36,12 +36,12 @@ export default function EgdeLabelInput(props: Props) {
             conditionsToLabel(edgeData.conditions),
           ].filter(isDefined)}
           value={element.label}
-          onChange={(e, value) => {
+          onChange={(_, value) => {
             if (typeof value === 'string') {
               saveLabel(value);
             }
           }}
-          onInputChange={(e, value) => saveLabel(value)}
+          onInputChange={(_, value) => saveLabel(value)}
           renderInput={(params) => (
             <TextField
               variant="outlined"
