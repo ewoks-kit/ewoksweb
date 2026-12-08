@@ -44,7 +44,7 @@ function GraphNodeLabel(props: Props) {
     );
   }
 
-  const url = `${window.location.origin}${window.location.pathname}?workflow=${graphId}`;
+  const url = `${globalThis.location.origin}${globalThis.location.pathname}?workflow=${graphId}`;
 
   return (
     <div className={styles.content}>
