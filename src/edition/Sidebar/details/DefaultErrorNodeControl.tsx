@@ -23,15 +23,15 @@ export default function DefaultErrorNodeControl(props: { nodeId: string }) {
     });
   }
 
-  const handleChangeShowDataMapping = (
+  function handleChangeShowDataMapping(
     event: React.ChangeEvent<HTMLInputElement>,
-  ) => {
+  ) {
     mergeNodeData(nodeId, {
       ewoks_props: {
         default_error_attributes: { map_all_data: !event.target.checked },
       },
     });
-  };
+  }
 
   const mapAllData = !!default_error_attributes?.map_all_data;
 

@@ -11,7 +11,7 @@ import {
   useReactFlowStoreApi,
   type XYPosition,
 } from '@xyflow/react';
-import { type DragEventHandler, useRef, useState } from 'react';
+import { type DragEvent, useRef, useState } from 'react';
 
 import { useTasks } from '../../api/tasks';
 import { useWorkflow } from '../../api/workflows';
@@ -102,12 +102,12 @@ function Canvas(props: Props) {
     optionsStore.getState().setEdges(newEdges);
   }
 
-  const onDragOver: DragEventHandler<HTMLDivElement> = (event) => {
+  function onDragOver(event: DragEvent<HTMLDivElement>) {
     event.preventDefault();
     event.dataTransfer.dropEffect = 'move';
-  };
+  }
 
-  const onDrop: DragEventHandler<HTMLDivElement> = (event) => {
+  function onDrop(event: DragEvent<HTMLDivElement>) {
     event.preventDefault();
 
     const taskInfo = retrieveTaskInfo(event.dataTransfer);
@@ -167,7 +167,7 @@ function Canvas(props: Props) {
       ui_props: {},
     });
     addNodes(newNode);
-  };
+  }
 
   function isValidConnection(connection: Connection, oldEdge?: Edge): boolean {
     const { isValid, reason } = isValidLink(
@@ -184,7 +184,7 @@ function Canvas(props: Props) {
     return true;
   }
 
-  const onReconnect = (oldEdge: Edge, connection: Connection) => {
+  function onReconnect(oldEdge: Edge, connection: Connection) {
     if (!isValidConnection(connection, oldEdge)) {
       return;
     }
@@ -195,9 +195,9 @@ function Canvas(props: Props) {
     );
 
     setEdges(newEdges);
-  };
+  }
 
-  const onConnect = (connection: Connection) => {
+  function onConnect(connection: Connection) {
     if (!isValidConnection(connection)) {
       return;
     }
@@ -207,7 +207,7 @@ function Canvas(props: Props) {
       setEdgeData(newLink.id, newLink.data);
       setEdges([...getEdges(), newLink]);
     }
-  };
+  }
 
   useKeyboardEvent(
     (e) => (e.ctrlKey || e.metaKey) && e.key === 'd',

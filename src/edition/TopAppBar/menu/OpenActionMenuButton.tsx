@@ -17,14 +17,14 @@ import UploadMenuItem from './UploadMenuItem';
 export default function OpenActionMenuButton() {
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
 
-  const handleClick = (event: React.MouseEvent<HTMLElement>) => {
+  function handleClick(event: React.MouseEvent<HTMLElement>) {
     setAnchorEl(event.currentTarget);
-  };
+  }
 
   const open = anchorEl !== null;
-  const onClose = () => {
+  function onClose() {
     setAnchorEl(null);
-  };
+  }
 
   return (
     <div>

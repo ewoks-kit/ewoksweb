@@ -14,7 +14,9 @@ export default function TitleWithMenu(props: Props) {
   const { title, renderMenuItems } = props;
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
-  const onClose = () => setAnchorEl(null);
+  function onClose() {
+    setAnchorEl(null);
+  }
 
   return (
     <div className={styles.titleBar}>

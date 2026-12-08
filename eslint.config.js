@@ -13,7 +13,6 @@ const config = defineConfig([
       'regexp/no-dupe-characters-character-class': 'off',
       'regexp/sort-character-class-elements': 'off',
       'unicorn/prefer-global-this': 'off',
-      'unicorn/switch-case-braces': 'off',
       '@typescript-eslint/ban-ts-comment': 'off',
       '@typescript-eslint/explicit-module-boundary-types': 'off',
       '@typescript-eslint/method-signature-style': 'off',
