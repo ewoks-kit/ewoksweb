@@ -1,5 +1,8 @@
-import type { EwoksDefaultErrorAttributes, EwoksNode } from '../ewoksTypes';
-import type { DefaultErrorAttributes, NodeWithData } from '../types';
+import {
+  type EwoksDefaultErrorAttributes,
+  type EwoksNode,
+} from '../ewoksTypes';
+import { type DefaultErrorAttributes, type NodeWithData } from '../types';
 import { calcDataMapping, notUndefinedValue } from './utils';
 
 function calcDefaultErrorAttributes(

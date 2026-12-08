@@ -1,4 +1,4 @@
-import type { NodeProps } from '@xyflow/react';
+import { type NodeProps } from '@xyflow/react';
 import { memo } from 'react';
 
 import useNodeDataStore from '../../store/useNodeDataStore';

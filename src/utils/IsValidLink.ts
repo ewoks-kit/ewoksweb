@@ -1,6 +1,6 @@
-import type { Connection, Edge, Node } from '@xyflow/react';
+import { type Connection, type Edge, type Node } from '@xyflow/react';
 
-import type { NodeData } from '../types';
+import { type NodeData } from '../types';
 
 export default function isValidLink(
   connection: Connection,

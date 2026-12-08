@@ -1,12 +1,12 @@
 /* Types following the Ewoks spec. Used in server responses */
 
-import type { MarkerType, XYPosition } from '@xyflow/react';
+import { type MarkerType, type XYPosition } from '@xyflow/react';
 
-import type {
-  GraphUiProps,
-  LinkStyle,
-  SubgraphOutputsInputs,
-  TaskType,
+import {
+  type GraphUiProps,
+  type LinkStyle,
+  type SubgraphOutputsInputs,
+  type TaskType,
 } from './types';
 
 export interface GraphDetails {

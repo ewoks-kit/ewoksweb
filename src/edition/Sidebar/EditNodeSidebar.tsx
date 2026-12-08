@@ -1,4 +1,4 @@
-import type { Node } from '@xyflow/react';
+import { type Node } from '@xyflow/react';
 
 import NodeDetails from './details/NodeDetails';
 import EditNodeStyle from './edit/EditNodeStyle';

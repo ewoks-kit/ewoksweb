@@ -1,13 +1,12 @@
-import type { SelectChangeEvent } from '@mui/material';
 import {
+  type SelectChangeEvent,
   Button,
   FormControl,
   InputLabel,
   MenuItem,
   Select,
 } from '@mui/material';
-import type { Edge } from '@xyflow/react';
-import { useReactFlow } from '@xyflow/react';
+import { type Edge, useReactFlow } from '@xyflow/react';
 
 import { useUpdateEdge } from '../../../general/hooks';
 import useEdgeDataStore from '../../../store/useEdgeDataStore';

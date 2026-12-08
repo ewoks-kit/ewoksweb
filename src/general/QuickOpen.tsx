@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useSearchParams } from 'wouter';
 
 import useSnackbarStore from '../store/useSnackbarStore';
-import type { WorkflowDescription } from '../types';
+import { type WorkflowDescription } from '../types';
 import ConfirmDialog from './ConfirmDialog';
 import useQuickOpenStore from './useQuickOpenStore';
 import WorkflowDropdown from './WorkflowDropdown';

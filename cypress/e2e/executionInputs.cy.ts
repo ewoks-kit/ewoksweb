@@ -1,4 +1,4 @@
-import type { RouteHandler } from 'cypress/types/net-stubbing';
+import { type RouteHandler } from 'cypress/types/net-stubbing';
 
 beforeEach(() => {
   cy.loadAppWithoutGraph();

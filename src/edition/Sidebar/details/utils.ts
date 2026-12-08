@@ -1,4 +1,4 @@
-import type { Condition, DataMapping } from '../../../types';
+import { type Condition, type DataMapping } from '../../../types';
 
 export function mappingToLabel(dataMapping: DataMapping[] | undefined) {
   if (!dataMapping || dataMapping.length === 0) {

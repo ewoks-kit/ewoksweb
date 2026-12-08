@@ -1,5 +1,5 @@
-import type { EwoksNode, Workflow } from '../ewoksTypes';
-import type { Task } from '../types';
+import { type EwoksNode, type Workflow } from '../ewoksTypes';
+import { type Task } from '../types';
 import { getSubgraphInputs, getSubgraphOutputs } from './subgraphUtils';
 
 export function findLinkInputs(

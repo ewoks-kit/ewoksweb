@@ -10,8 +10,7 @@ import {
 } from '@mui/material';
 import { useState } from 'react';
 
-import { discoverTasks } from '../../api/tasks';
-import { useInvalidateTasks } from '../../api/tasks';
+import { discoverTasks, useInvalidateTasks } from '../../api/tasks';
 import commonStrings from '../../commonStrings.json';
 import Spinner from '../../general/Spinner';
 import useSnackbarStore from '../../store/useSnackbarStore';

@@ -1,11 +1,15 @@
 import path from 'path-browserify';
 import { useSuspenseQuery, useQueryClient } from '@tanstack/react-query';
 
-import type { Icon } from '../types';
+import { type Icon } from '../types';
 import { assertDefined } from '../utils/typeGuards';
 import { client } from './client';
-import type { DeleteResponse, IconResponse, ListResponse } from './models';
-import { QueryKey } from './models';
+import {
+  type DeleteResponse,
+  type IconResponse,
+  type ListResponse,
+  QueryKey,
+} from './models';
 
 async function fetchIconIds() {
   const { data } = await client.get<ListResponse>(`/icons`);

@@ -1,21 +1,20 @@
 import { nanoid } from 'nanoid';
 
-import type {
-  EwoksDefaultErrorAttributes,
-  EwoksIONode,
-  EwoksNode,
-  GraphDetails,
-  Workflow,
+import {
+  type EwoksDefaultErrorAttributes,
+  type EwoksIONode,
+  type EwoksNode,
+  type GraphDetails,
+  type Workflow,
 } from '../ewoksTypes';
-import type {
-  DefaultErrorAttributes,
-  NodeTaskProperties,
-  NodeWithData,
-  SubgraphOutputsInputs,
-  Task,
+import {
+  type DefaultErrorAttributes,
+  type NodeTaskProperties,
+  type NodeWithData,
+  type SubgraphOutputsInputs,
+  type Task,
 } from '../types';
-import { inputNodesAndLinks } from './subgraphUtils';
-import { outputNodesAndLinks } from './subgraphUtils';
+import { inputNodesAndLinks, outputNodesAndLinks } from './subgraphUtils';
 import {
   createDataMappingData,
   getValueAndType,

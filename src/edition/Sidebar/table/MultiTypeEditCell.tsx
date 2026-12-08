@@ -1,6 +1,6 @@
 import TableCell from '@mui/material/TableCell';
 
-import type { RowType, RowValue } from '../../../types';
+import { type RowType, type RowValue } from '../../../types';
 import MultiTypeEditControl from './controls/MultiTypeEditControl';
 import styles from './CustomTableCell.module.css';
 

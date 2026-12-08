@@ -1,7 +1,6 @@
-import type { Engine } from '../../../api/models';
-import type { InputTableRow } from '../../../types';
-import { RowType } from '../../../types';
-import type { EngineDropdownOption } from '../models';
+import { type Engine } from '../../../api/models';
+import { type InputTableRow, RowType } from '../../../types';
+import { type EngineDropdownOption } from '../models';
 
 export type InputTarget = { id: string } | 'All nodes' | 'All input nodes';
 

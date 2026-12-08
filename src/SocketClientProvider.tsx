@@ -1,15 +1,17 @@
 import { useQueryClient } from '@tanstack/react-query';
-import type { PropsWithChildren } from 'react';
-import { useEffect } from 'react';
-import { createContext, useContext } from 'react';
-import type { Socket } from 'socket.io-client';
-import { io } from 'socket.io-client';
+import {
+  type PropsWithChildren,
+  useEffect,
+  createContext,
+  useContext,
+} from 'react';
+import { type Socket, io } from 'socket.io-client';
 
-import type { EwoksJob } from './api/models';
-import { QueryKey } from './api/models';
-import type { EwoksEvent } from './ewoksTypes';
+import { type EwoksJob, QueryKey } from './api/models';
+import { type EwoksEvent } from './ewoksTypes';
 
 export const SocketClientContext = createContext({} as Socket);
+SocketClientContext.displayName = 'SocketClientContext';
 
 export function useSocketClientContext() {
   return useContext(SocketClientContext);
@@ -42,11 +44,7 @@ function SocketClientProvider(props: PropsWithChildren<Props>) {
     };
   }, [socket, queryClient]);
 
-  return (
-    <SocketClientContext.Provider value={socket}>
-      {children}
-    </SocketClientContext.Provider>
-  );
+  return <SocketClientContext value={socket}>{children}</SocketClientContext>;
 }
 
 export default SocketClientProvider;

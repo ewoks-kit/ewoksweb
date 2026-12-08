@@ -1,7 +1,7 @@
 import { Check, ErrorOutlined, Save } from '@mui/icons-material';
 import { useEffect } from 'react';
 
-import type { Status } from './models';
+import { type Status } from './models';
 import styles from './SaveToServerButton.module.css';
 
 interface Props {

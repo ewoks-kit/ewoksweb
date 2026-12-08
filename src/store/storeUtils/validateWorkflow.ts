@@ -1,4 +1,4 @@
-import type { Workflow } from '../../ewoksTypes';
+import { type Workflow } from '../../ewoksTypes';
 
 export function validateWorkflow(workflow: Workflow): {
   valid: boolean;

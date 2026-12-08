@@ -1,7 +1,7 @@
 import { merge } from 'lodash';
 import { create } from 'zustand';
 
-import type { NodeData, NodeWithData } from '../types';
+import { type NodeData, type NodeWithData } from '../types';
 
 export interface NodeDataState {
   nodesData: Map<string, NodeData>;

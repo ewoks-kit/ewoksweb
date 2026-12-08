@@ -1,8 +1,10 @@
 import { executeWorkflow } from '../../../api/workflows';
 import { hasDefinedFields } from '../../../utils/utils';
-import type { EngineDropdownOption } from '../models';
-import type { ExecutionInputTableRow } from './models';
-import { DROPDOWN_TO_SERVER_ENGINE } from './models';
+import { type EngineDropdownOption } from '../models';
+import {
+  type ExecutionInputTableRow,
+  DROPDOWN_TO_SERVER_ENGINE,
+} from './models';
 
 function hasDefinedProperties(item: ExecutionInputTableRow) {
   return item.name !== '' && item.value !== '';

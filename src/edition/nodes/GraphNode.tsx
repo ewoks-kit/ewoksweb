@@ -1,4 +1,4 @@
-import type { NodeProps } from '@xyflow/react';
+import { type NodeProps } from '@xyflow/react';
 
 import SuspenseBoundary from '../../suspense/SuspenseBoundary';
 import GraphNodeContent from './GraphNodeContent';

@@ -1,4 +1,4 @@
-import type { Edge } from '@xyflow/react';
+import { type Edge } from '@xyflow/react';
 
 import LinkDetails from './details/LinkDetails';
 import EditLinkStyle from './edit/EditLinkStyle';

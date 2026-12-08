@@ -1,8 +1,7 @@
-import type { SvgIcon } from '@mui/material';
-import { Tooltip } from '@mui/material';
+import { type SvgIcon, Tooltip } from '@mui/material';
 
 import SuspenseBoundary from '../../suspense/SuspenseBoundary';
-import type { Task } from '../../types';
+import { type Task } from '../../types';
 import { getTaskName } from '../../utils';
 import TaskIcon from '../Sidebar/TaskIcon';
 import TaskButton from './TaskButton';

@@ -1,18 +1,16 @@
-import type { SelectChangeEvent } from '@mui/material';
 import {
+  type SelectChangeEvent,
   Button,
   FormControl,
   InputLabel,
   MenuItem,
   Select,
 } from '@mui/material';
-import type { Edge } from '@xyflow/react';
-import { MarkerType } from '@xyflow/react';
-import { useReactFlow } from '@xyflow/react';
+import { type Edge, MarkerType, useReactFlow } from '@xyflow/react';
 
 import { useUpdateEdge } from '../../../general/hooks';
 import styles from './EditLinkStyle.module.css';
-import type { MarkerEndOption } from './models';
+import { type MarkerEndOption } from './models';
 import { markerEndOptionToRF, rfMarkerEndToOption } from './utils';
 
 interface Props {

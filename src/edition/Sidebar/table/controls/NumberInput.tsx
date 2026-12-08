@@ -1,6 +1,6 @@
 import { FormControl, Input } from '@mui/material';
 
-import type { RowValue } from '../../../../types';
+import { type RowValue } from '../../../../types';
 import styles from './MultiTypeEditControl.module.css';
 
 interface Props {

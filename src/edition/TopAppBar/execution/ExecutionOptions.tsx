@@ -1,5 +1,5 @@
 import SuspenseBoundary from '../../../suspense/SuspenseBoundary';
-import type { EngineDropdownOption } from '../models';
+import { type EngineDropdownOption } from '../models';
 import EngineDropdown from './EngineDropdown';
 import styles from './ExecutionOptions.module.css';
 import QueueDropdown from './QueueDropdown';

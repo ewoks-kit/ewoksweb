@@ -1,7 +1,6 @@
 import MenuIcon from '@mui/icons-material/Menu';
 import { Button, Menu, Tooltip } from '@mui/material';
-import type { ReactNode } from 'react';
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 
 import SuspenseBoundary from '../../../suspense/SuspenseBoundary';
 import styles from '../EditSidebar.module.css';

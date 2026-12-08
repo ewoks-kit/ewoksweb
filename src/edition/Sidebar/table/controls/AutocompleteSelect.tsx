@@ -1,7 +1,6 @@
-import { Autocomplete } from '@mui/material';
-import { FormControl, TextField } from '@mui/material';
+import { Autocomplete, FormControl, TextField } from '@mui/material';
 
-import type { Options } from '../../../../types';
+import { type Options } from '../../../../types';
 
 interface Props {
   value: string | number;

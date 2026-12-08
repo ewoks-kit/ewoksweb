@@ -1,4 +1,4 @@
-import type { LinkData, NodeData, Options } from '../../../types';
+import { type LinkData, type NodeData, type Options } from '../../../types';
 
 export function calcEdgeInputOptions(linkData: LinkData): Options | undefined {
   const { links_input_names } = linkData;

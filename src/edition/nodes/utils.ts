@@ -1,4 +1,4 @@
-import type { SubgraphOutputsInputs } from '../../types';
+import { type SubgraphOutputsInputs } from '../../types';
 
 export function formatId(id: string): string {
   if (id.length <= 20) {

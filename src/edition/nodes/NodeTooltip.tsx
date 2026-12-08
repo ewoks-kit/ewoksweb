@@ -1,5 +1,5 @@
 import { Tooltip } from '@mui/material';
-import type { PropsWithChildren, ReactElement } from 'react';
+import { type PropsWithChildren, type ReactElement } from 'react';
 
 import styles from './Nodes.module.css';
 
@@ -11,7 +11,7 @@ function NodeTooltip(props: PropsWithChildren<Props>) {
   const { tooltip, children } = props;
 
   if (!tooltip) {
-    // eslint-disable-next-line react/jsx-no-useless-fragment
+    // eslint-disable-next-line @eslint-react/jsx-no-useless-fragment
     return <>{children}</>;
   }
 

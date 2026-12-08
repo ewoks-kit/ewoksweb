@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 
-import type { ElementState } from '../types';
+import { type ElementState } from '../types';
 
 const useQuickOpenStore = create<ElementState>((set) => ({
   element: undefined,

@@ -1,6 +1,10 @@
-import type { Edge, Node, ReactFlowState } from '@xyflow/react';
-import { useReactFlow } from '@xyflow/react';
-import { useStore as useRFStore } from '@xyflow/react';
+import {
+  type Edge,
+  type Node,
+  type ReactFlowState,
+  useReactFlow,
+  useStore as useRFStore,
+} from '@xyflow/react';
 import { shallow } from 'zustand/shallow';
 
 import useWorkflowHistory from './useWorkflowHistory';

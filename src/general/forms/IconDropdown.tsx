@@ -1,9 +1,8 @@
 import { FormControl, InputLabel, MenuItem, Select } from '@mui/material';
-import type { Control } from 'react-hook-form';
-import { Controller } from 'react-hook-form';
+import { type Control, Controller } from 'react-hook-form';
 
 import { useIcons } from '../../api/icons';
-import type { TaskFields } from './models';
+import { type TaskFields } from './models';
 import styles from './TaskForm.module.css';
 
 interface Props {

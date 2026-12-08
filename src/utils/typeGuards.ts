@@ -1,7 +1,7 @@
 import { MarkerType } from '@xyflow/react';
 
-import type { TaskInfo } from '../edition/Canvas/models';
-import type { LinkData, NodeData } from '../types';
+import { type TaskInfo } from '../edition/Canvas/models';
+import { type LinkData, type NodeData } from '../types';
 
 export interface EwoksServerErrorResponse {
   response: { data: { message: string } };

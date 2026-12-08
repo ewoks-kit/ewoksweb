@@ -1,5 +1,5 @@
 import { Tooltip } from '@mui/material';
-import type { ReactElement } from 'react';
+import { type ReactElement } from 'react';
 
 import styles from './SidebarTooltip.module.css';
 

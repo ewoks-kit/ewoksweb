@@ -1,10 +1,9 @@
 import { useReactFlow } from '@xyflow/react';
-import type { RefCallback } from 'react';
-import { useCallback, useState } from 'react';
+import { type RefCallback, useCallback, useState } from 'react';
 
 import { useNodesIds, useWorkflowHasChanges } from '../store/graph-hooks';
 import useNodeDataStore from '../store/useNodeDataStore';
-import type { RFNode } from '../types';
+import { type RFNode } from '../types';
 import { getNodeData } from '../utils';
 import { assertDefined, assertNodeDataDefined } from '../utils/typeGuards';
 import { generateNewNodeId } from './utils';

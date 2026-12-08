@@ -1,6 +1,6 @@
 import { FormControl, Input } from '@mui/material';
 
-import type { Options } from '../../../../types';
+import { type Options } from '../../../../types';
 import AutocompleteSelect from './AutocompleteSelect';
 import styles from './StrOrNumEditControl.module.css';
 

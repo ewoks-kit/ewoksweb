@@ -6,6 +6,7 @@ interface MenuContextType {
 }
 
 export const ActionMenuContext = createContext({} as MenuContextType);
+ActionMenuContext.displayName = 'ActionMenuContext';
 
 export function useActionMenuContext() {
   return useContext(ActionMenuContext);

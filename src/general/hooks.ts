@@ -1,5 +1,4 @@
-import type { Edge } from '@xyflow/react';
-import { useReactFlow } from '@xyflow/react';
+import { type Edge, useReactFlow } from '@xyflow/react';
 import { useState } from 'react';
 
 import {
@@ -8,7 +7,7 @@ import {
   useInvalidateWorkflowDescriptions,
   useWorkflowIds,
 } from '../api/workflows';
-import type { Status } from '../edition/TopAppBar/models';
+import { type Status } from '../edition/TopAppBar/models';
 import useSnackbarStore from '../store/useSnackbarStore';
 import useWorkflowHistory from '../store/useWorkflowHistory';
 import useWorkflowStore from '../store/useWorkflowStore';

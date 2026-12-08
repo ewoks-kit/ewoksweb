@@ -19,7 +19,7 @@ function TaskList() {
     <>
       <TaskListToolbar />
 
-      {[...new Set(tasks.map((m) => m.category)).values()].map((category) => (
+      {[...new Set(tasks.map((m) => m.category))].map((category) => (
         <Accordion key={category}>
           <AccordionSummary
             expandIcon={<ExpandMoreIcon />}

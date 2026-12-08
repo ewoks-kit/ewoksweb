@@ -2,8 +2,7 @@ import { Delete as DeleteIcon } from '@mui/icons-material';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 import MenuItem from '@mui/material/MenuItem';
-import type { Edge } from '@xyflow/react';
-import { useReactFlow } from '@xyflow/react';
+import { type Edge, useReactFlow } from '@xyflow/react';
 
 import KeyStrokeHint from '../../KeyStrokeHint';
 
