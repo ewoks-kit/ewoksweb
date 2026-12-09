@@ -11,7 +11,6 @@ const config = defineConfig([
       '@typescript-eslint/explicit-module-boundary-types': 'off',
       '@typescript-eslint/no-floating-promises': 'off',
       '@typescript-eslint/no-misused-promises': 'off',
-      '@typescript-eslint/no-namespace': 'off',
       '@typescript-eslint/no-unsafe-member-access': 'off',
       '@typescript-eslint/promise-function-async': 'off',
       // Too opinionated rules
