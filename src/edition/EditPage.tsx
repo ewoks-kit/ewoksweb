@@ -1,5 +1,5 @@
 import { useDebouncedCallback } from '@react-hookz/web';
-import { useStoreApi } from '@xyflow/react';
+import { useReactFlowStoreApi } from '@xyflow/react';
 import { useEffect } from 'react';
 import { Group, Panel, Separator } from 'react-resizable-panels';
 import { useSearchParams } from 'wouter';
@@ -23,19 +23,18 @@ export default function EditPage() {
   const pushToWorkflowHistory = useWorkflowHistory(
     (state) => state.pushToWorkflowHistory,
   );
-  const { subscribe: subscribeRFStore } = useStoreApi();
-  const storeRF = useStoreApi();
+  const { nodesStore, edgesStore } = useReactFlowStoreApi();
   const handleWorkflowChange = useDebouncedCallback(
     () => {
       pushToWorkflowHistory(
         useNodeDataStore.getState().nodesData,
         useEdgeDataStore.getState().edgesData,
         useWorkflowStore.getState().workflowInfo,
-        storeRF.getState().nodes,
-        storeRF.getState().edges,
+        nodesStore.getState().nodes,
+        edgesStore.getState().edges,
       );
     },
-    [pushToWorkflowHistory, storeRF],
+    [pushToWorkflowHistory, nodesStore, edgesStore],
     500,
   );
 
@@ -45,7 +44,8 @@ export default function EditPage() {
       useEdgeDataStore.subscribe(handleWorkflowChange),
 
       useWorkflowStore.subscribe(handleWorkflowChange),
-      subscribeRFStore(handleWorkflowChange),
+      nodesStore.subscribe(handleWorkflowChange),
+      edgesStore.subscribe(handleWorkflowChange),
     ];
 
     return () => {
@@ -53,7 +53,7 @@ export default function EditPage() {
         unsub();
       });
     };
-  }, [handleWorkflowChange, subscribeRFStore]);
+  }, [handleWorkflowChange, nodesStore, edgesStore]);
 
   return (
     <div className={styles.root}>
