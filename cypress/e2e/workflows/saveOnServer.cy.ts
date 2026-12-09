@@ -391,6 +391,7 @@ it('saves default inputs with the correct type', () => {
   });
 
   cy.intercept('POST', 'api/**/workflows', (req) => {
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
     expect(req.body.nodes[0].default_inputs).to.deep.equal([
       { name: 'a', value: 175.67 },
       { name: 'b', value: '1' },
@@ -448,6 +449,7 @@ it('saves correctly the `required` field for a link', () => {
       name: /Save workflow to server/,
     }).click();
     cy.wait('@saveRequest').then((interception) => {
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
       expect(interception.request.body.links[0].required).to.equal(expected);
     });
     cy.waitForStableDOM();

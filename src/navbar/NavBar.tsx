@@ -2,13 +2,14 @@ import { Link, useSearchParams } from 'wouter';
 import { useHistoryState } from 'wouter/use-browser-location';
 
 import useWorkflowStore from '../store/useWorkflowStore';
+import { type NavigationState } from '../types';
 import { isString } from '../utils/typeGuards';
 import styles from './NavBar.module.css';
 import NavLink from './NavLink';
 import useNavBarElementStore from './useNavBarElementStore';
 
 function NavBar() {
-  const state = useHistoryState();
+  const state = useHistoryState<NavigationState | undefined>();
   const [searchParams] = useSearchParams();
 
   const setElement = useNavBarElementStore((st) => st.setElement);
