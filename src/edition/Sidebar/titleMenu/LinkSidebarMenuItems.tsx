@@ -22,7 +22,7 @@ export default function LinkSidebarMenuItems(props: Props) {
         const edge = rfInstance.getEdges().find((edg) => edg.id === link.id);
 
         if (edge) {
-          rfInstance.deleteElements({ edges: [edge] });
+          void rfInstance.deleteElements({ edges: [edge] });
         }
         onSelection();
       }}

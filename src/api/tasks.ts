@@ -74,8 +74,10 @@ export function useTasks(): Task[] {
   );
 }
 
-export function useInvalidateTasks(): () => Promise<void> {
+export function useInvalidateTasks(): () => void {
   const queryClient = useQueryClient();
 
-  return () => queryClient.invalidateQueries({ queryKey: [QueryKey.Tasks] });
+  return () => {
+    void queryClient.invalidateQueries({ queryKey: [QueryKey.Tasks] });
+  };
 }

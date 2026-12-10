@@ -58,7 +58,7 @@ export default function DiscoverTasksDialog(props: Props) {
       return;
     }
 
-    discover([textValue]);
+    await discover([textValue]);
   }
 
   return (
@@ -79,7 +79,7 @@ export default function DiscoverTasksDialog(props: Props) {
           onChange={(event) => setTextValue(event.target.value)}
           onKeyDown={(event) => {
             if (event.key === 'Enter') {
-              discoverFromModule();
+              void discoverFromModule();
             }
           }}
           slotProps={{
@@ -108,9 +108,9 @@ export default function DiscoverTasksDialog(props: Props) {
               color="primary"
               onClick={() => {
                 if (discoverAll) {
-                  discover();
+                  void discover();
                 } else {
-                  discoverFromModule();
+                  void discoverFromModule();
                 }
               }}
             >

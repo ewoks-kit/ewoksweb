@@ -6,9 +6,9 @@ import { registerCommand as addWaitForStableDomCommand } from 'cypress-wait-for-
 
 Cypress.Commands.add('loadAppWithoutGraph', () => {
   cy.visit('http://localhost:3000');
-  cy.findByRole('navigation').within(() =>
-    cy.findByRole('link', { name: 'Edit' }).click(),
-  );
+  cy.findByRole('navigation').within(() => {
+    cy.findByRole('link', { name: 'Edit' }).click();
+  });
   cy.waitForStableDOM();
 });
 

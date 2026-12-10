@@ -26,7 +26,7 @@ function UploadMenuItem() {
       <OpenGraphInput
         ref={ref}
         onGraphLoad={(graph) => {
-          setRootWorkflow(graph, rfInstance, tasks, WorkflowSource.Disk);
+          void setRootWorkflow(graph, rfInstance, tasks, WorkflowSource.Disk);
         }}
         label="Load workflow from disk"
       />

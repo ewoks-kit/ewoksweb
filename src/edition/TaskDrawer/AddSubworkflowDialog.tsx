@@ -49,7 +49,7 @@ export default function AddSubworkflowDialog(props: Props) {
   async function addSubgraph(id: string) {
     try {
       const subgraph = await fetchWorkflow(id);
-      loadSubgraphAsNode(subgraph);
+      await loadSubgraphAsNode(subgraph);
       handleClose();
     } catch (error) {
       showErrorMsg(
@@ -65,7 +65,7 @@ export default function AddSubworkflowDialog(props: Props) {
       <OpenGraphInput
         ref={fromDiskInputRef}
         onGraphLoad={(subgraph) => {
-          loadSubgraphAsNode(subgraph);
+          void loadSubgraphAsNode(subgraph);
           handleClose();
         }}
         label="Load sub-workflow from disk"
@@ -81,7 +81,7 @@ export default function AddSubworkflowDialog(props: Props) {
                 <WorkflowDropdown
                   label="Select workflow"
                   onChange={(workflowDetails) => {
-                    addSubgraph(workflowDetails.id);
+                    void addSubgraph(workflowDetails.id);
                   }}
                 />
               </SuspenseBoundary>

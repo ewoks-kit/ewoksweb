@@ -34,9 +34,9 @@ it('should restore an opened workflow when switching pages', () => {
   cy.waitForStableDOM();
 
   // The monitor page has another 'Edit' link if no workflow is executed.
-  cy.findByRole('navigation').within(() =>
-    cy.findByRole('link', { name: 'Edit' }).click(),
-  );
+  cy.findByRole('navigation').within(() => {
+    cy.findByRole('link', { name: 'Edit' }).click();
+  });
   cy.waitForStableDOM();
   cy.hasNavBarLabel('tutorial_Graph');
 

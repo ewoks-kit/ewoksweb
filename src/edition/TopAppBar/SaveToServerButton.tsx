@@ -20,7 +20,7 @@ export default function SaveToServerButton() {
     (e) => (e.ctrlKey || e.metaKey) && e.key === 's',
     (e) => {
       e.preventDefault();
-      handleSave();
+      void handleSave();
     },
     [],
   );

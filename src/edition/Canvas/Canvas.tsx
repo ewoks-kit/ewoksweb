@@ -255,14 +255,14 @@ function Canvas(props: Props) {
             deleteKeyCode="Delete"
             onInit={() => {
               if (workflow) {
-                loadWorkflow(
+                void loadWorkflow(
                   workflow,
                   rfInstance,
                   tasks,
                   WorkflowSource.Server,
                 );
               } else {
-                resetWorkflow(rfInstance, tasks);
+                void resetWorkflow(rfInstance, tasks);
               }
               resetWorkflowHistory();
             }}

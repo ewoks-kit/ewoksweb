@@ -14,7 +14,7 @@ export default function QuickOpen() {
 
   const [, setQueryParams] = useSearchParams();
 
-  async function setInputValue(workflowDetails: WorkflowOption) {
+  function setInputValue(workflowDetails: WorkflowOption) {
     if (workflowDetails.id) {
       setWorkflowId(workflowDetails.id);
       getFromServer(workflowDetails.id);
@@ -23,7 +23,7 @@ export default function QuickOpen() {
     setOpenAgreeDialog(false);
   }
 
-  async function getFromServer(workflowIdParam: string) {
+  function getFromServer(workflowIdParam: string) {
     if (workflowIdParam) {
       setQueryParams({ workflow: workflowIdParam });
     } else {

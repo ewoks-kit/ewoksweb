@@ -47,14 +47,14 @@ export default function ExecutionDialog(props: Props) {
       const success = await handleSave();
 
       if (success) {
-        handleExecute();
+        await handleExecute();
       }
     } catch (saveError) {
       showErrorMsg(textForError(saveError, commonStrings.savingError));
     }
   }
 
-  function handleExecute() {
+  async function handleExecute() {
     const { workflowInfo } = useWorkflowStore.getState();
     const { id: workflowId } = workflowInfo;
     if (!workflowId) {
@@ -62,7 +62,7 @@ export default function ExecutionDialog(props: Props) {
       return;
     }
     try {
-      execute(workflowId, [...inputRows.values()], engine, queue);
+      await execute(workflowId, [...inputRows.values()], engine, queue);
       navigate<NavigationState>('/monitor', {
         state: { workflow: workflowId },
       });
@@ -77,7 +77,9 @@ export default function ExecutionDialog(props: Props) {
         <GraphFormDialog
           isOpen={isDialogOpen}
           onClose={() => setDialogOpen(false)}
-          onSuccess={handleExecute}
+          onSuccess={() => {
+            void handleExecute();
+          }}
         />
       </SuspenseBoundary>
       <DialogTitle>Execute a workflow</DialogTitle>
@@ -112,7 +114,7 @@ export default function ExecutionDialog(props: Props) {
       <DialogActions>
         <Button
           onClick={() => {
-            handleSaveExecute();
+            void handleSaveExecute();
           }}
           color="primary"
         >

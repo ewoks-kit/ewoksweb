@@ -16,19 +16,23 @@ function RerunButton(props: Props) {
   const showErrorMsg = useSnackbarStore((state) => state.showErrorMsg);
   const [loading, setLoading] = useState(false);
 
+  async function rerun() {
+    setLoading(true);
+    try {
+      await executeWorkflow(id);
+    } catch {
+      showErrorMsg('Execution could not start!');
+    } finally {
+      setLoading(false);
+    }
+  }
+
   return (
     <button
       className={styles.button}
       type="button"
-      onClick={async () => {
-        setLoading(true);
-        try {
-          await executeWorkflow(id);
-        } catch {
-          showErrorMsg('Execution could not start!');
-        } finally {
-          setLoading(false);
-        }
+      onClick={() => {
+        void rerun();
       }}
       aria-label="Rerun workflow"
     >
