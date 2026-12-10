@@ -8,7 +8,6 @@ const config = defineConfig([
   ...createConfig(opts),
   {
     rules: {
-      '@typescript-eslint/promise-function-async': 'off',
       '@typescript-eslint/no-misused-promises': [
         'error',
         // Allows async handlers on JSX attributes, e.g. react-hook-form's `handleSubmit`

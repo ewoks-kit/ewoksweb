@@ -62,7 +62,7 @@ export async function executeWorkflow(
 export function useWorkflow(id: string | undefined): WorkflowResponse | null {
   const { data } = useSuspenseQuery({
     queryKey: [QueryKey.Workflow, id],
-    queryFn: () => {
+    queryFn: async () => {
       return id ? fetchWorkflow(id) : null;
     },
     staleTime: Infinity,
