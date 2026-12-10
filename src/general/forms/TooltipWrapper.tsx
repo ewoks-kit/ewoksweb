@@ -5,10 +5,10 @@ interface Props extends PropsWithChildren {
   tooltip?: string;
 }
 
-function TooltipWrapper(props: Props) {
+function TooltipWrapper(props: Props): ReactElement {
   const { tooltip, children } = props;
   if (!tooltip) {
-    return children;
+    return children as ReactElement;
   }
 
   return (

@@ -61,8 +61,10 @@ export function useIcons(): Icon[] {
   return icons;
 }
 
-export function useInvalidateIcons(): () => Promise<void> {
+export function useInvalidateIcons(): () => void {
   const queryClient = useQueryClient();
 
-  return () => queryClient.invalidateQueries({ queryKey: [QueryKey.Icons] });
+  return () => {
+    void queryClient.invalidateQueries({ queryKey: [QueryKey.Icons] });
+  };
 }

@@ -1,7 +1,7 @@
 import { type ChangeEvent, type Ref } from 'react';
 
 import { type Workflow } from '../ewoksTypes';
-import { loadGraphFromFile as graphFromFileLoader } from '../utils';
+import { loadGraphFromFile } from '../utils';
 
 interface Props {
   onGraphLoad: (graph: Workflow) => void;
@@ -11,7 +11,7 @@ interface Props {
 
 function OpenGraphInput(props: Props) {
   const { onGraphLoad, label, ref } = props;
-  const loadGraph = graphFromFileLoader(onGraphLoad);
+  const loadGraph = loadGraphFromFile(onGraphLoad);
 
   return (
     <input
@@ -25,7 +25,8 @@ function OpenGraphInput(props: Props) {
           return;
         }
 
-        loadGraph(file);
+        // TODO: Should not be void
+        void loadGraph(file);
       }}
     />
   );

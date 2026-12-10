@@ -42,7 +42,7 @@ export default function TaskIdFormDialog(props: Props) {
     },
   });
 
-  const onSubmit = handleSubmit(async (data) => {
+  const onSubmit = handleSubmit((data) => {
     // DOC: if the task_identifier changes (ppfmethod, ppfport, script case) then the id
     // of the node needs to change for a coherent json. Links to/from this node also change!
     const { taskId: newTaskId } = data;

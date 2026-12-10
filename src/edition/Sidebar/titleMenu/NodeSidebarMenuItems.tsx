@@ -63,7 +63,7 @@ export default function NodeSidebarMenuItems(props: Props) {
 
       <MenuItem
         onClick={() => {
-          rfInstance.deleteElements({ nodes: [node] });
+          void rfInstance.deleteElements({ nodes: [node] });
           onSelection();
         }}
         role="menuitem"

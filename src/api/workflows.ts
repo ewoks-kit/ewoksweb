@@ -62,7 +62,7 @@ export async function executeWorkflow(
 export function useWorkflow(id: string | undefined): WorkflowResponse | null {
   const { data } = useSuspenseQuery({
     queryKey: [QueryKey.Workflow, id],
-    queryFn: () => {
+    queryFn: async () => {
       return id ? fetchWorkflow(id) : null;
     },
     staleTime: Infinity,
@@ -93,18 +93,19 @@ export function useWorkflowIds(): Set<string> {
   return new Set(workflowDescriptions.map((d) => d.id));
 }
 
-export function useInvalidateWorkflowDescriptions(): () => Promise<void> {
+export function useInvalidateWorkflowDescriptions(): () => void {
   const queryClient = useQueryClient();
-  return () =>
-    queryClient.invalidateQueries({
+  return () => {
+    void queryClient.invalidateQueries({
       queryKey: [QueryKey.WorkflowDescriptions],
     });
+  };
 }
 
 export function useInvalidateWorkflow() {
   const queryClient = useQueryClient();
   return (workflowId: string): void => {
-    queryClient.invalidateQueries({
+    void queryClient.invalidateQueries({
       queryKey: [QueryKey.Workflow, workflowId],
     });
   };

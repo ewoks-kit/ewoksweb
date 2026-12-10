@@ -69,7 +69,7 @@ function UploadIconControl() {
     <div className={styles.upload}>
       <form
         onSubmit={(e: React.SyntheticEvent) => {
-          uploadIcon(e);
+          void uploadIcon(e);
         }}
       >
         <div>

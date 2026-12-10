@@ -56,7 +56,6 @@ export default function GraphFormDialog(props: Props) {
 
   const onSubmit = handleSubmit(async (data) => {
     const { name } = data;
-
     const workflow = toEwoksWorkflow(
       { ...workflowInfo, id: name },
       rfInstance.getNodes(),
