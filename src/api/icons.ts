@@ -29,7 +29,7 @@ async function fetchIcon(name: string): Promise<Icon> {
 export async function postIcon(
   iconName: string,
   iconData: string | ArrayBuffer,
-) {
+): Promise<IconResponse> {
   const { data } = await client.post<IconResponse>(`/icon/${iconName}`, {
     data_url: iconData,
   });
@@ -37,7 +37,7 @@ export async function postIcon(
   return data;
 }
 
-export async function deleteIcon(name: string) {
+export async function deleteIcon(name: string): Promise<DeleteResponse> {
   const { data } = await client.delete<DeleteResponse>(`/icon/${name}`);
 
   return data;
@@ -49,7 +49,7 @@ async function getIcons(): Promise<Icon[]> {
   return Promise.all(iconNames.map(fetchIcon));
 }
 
-export function useIcons() {
+export function useIcons(): Icon[] {
   const { data: icons } = useSuspenseQuery({
     queryKey: [QueryKey.Icons],
     queryFn: getIcons,
@@ -61,7 +61,7 @@ export function useIcons() {
   return icons;
 }
 
-export function useInvalidateIcons() {
+export function useInvalidateIcons(): () => Promise<void> {
   const queryClient = useQueryClient();
 
   return () => queryClient.invalidateQueries({ queryKey: [QueryKey.Icons] });

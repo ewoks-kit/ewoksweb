@@ -11,6 +11,6 @@ export function formatId(id: string): string {
 export function sortByPosition(
   a: SubgraphOutputsInputs,
   b: SubgraphOutputsInputs,
-) {
+): number {
   return (a.positionY || 0) - (b.positionY || 0);
 }

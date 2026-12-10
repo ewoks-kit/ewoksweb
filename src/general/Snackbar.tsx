@@ -14,16 +14,13 @@ function SimpleSnackbar() {
     closeSnackbar,
   } = useSnackbarStore();
 
-  const handleClose = (
-    event: Event | React.SyntheticEvent,
-    reason?: string,
-  ) => {
+  function handleClose(_: Event | React.SyntheticEvent, reason?: string) {
     if (reason === 'clickaway') {
       return;
     }
 
     closeSnackbar();
-  };
+  }
 
   const action = (
     <IconButton

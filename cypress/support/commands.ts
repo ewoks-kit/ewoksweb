@@ -4,15 +4,6 @@ import '@testing-library/cypress/add-commands';
 
 import { registerCommand as addWaitForStableDomCommand } from 'cypress-wait-for-stable-dom';
 
-const resizeObserverLoopErrRe = /^[^(ResizeObserver loop limit exceeded)]/;
-Cypress.on('uncaught:exception', (err) => {
-  /* returning false here prevents Cypress from failing the test */
-  if (resizeObserverLoopErrRe.test(err.message)) {
-    return false;
-  }
-  return undefined;
-});
-
 Cypress.Commands.add('loadAppWithoutGraph', () => {
   cy.visit('http://localhost:3000');
   cy.findByRole('navigation').within(() =>

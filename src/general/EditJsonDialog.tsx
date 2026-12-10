@@ -20,10 +20,10 @@ export default function EditJsonDialog(props: Props) {
 
   const [editedObject, setEditedObject] = useState<object>(value);
 
-  const handleSave = () => {
+  function handleSave() {
     setValue(editedObject);
     onClose();
-  };
+  }
 
   return (
     <Dialog open={open} onClose={onClose} aria-labelledby="dialog-title">

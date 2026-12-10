@@ -196,3 +196,7 @@ export enum WorkflowSource {
 }
 
 export type RFMarkerEnd = Edge['markerEnd'];
+
+export interface NavigationState {
+  workflow: string;
+}

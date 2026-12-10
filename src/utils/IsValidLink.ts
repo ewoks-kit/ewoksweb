@@ -2,6 +2,7 @@ import { type Connection, type Edge, type Node } from '@xyflow/react';
 
 import { type NodeData } from '../types';
 
+// eslint-disable-next-line complexity
 export default function isValidLink(
   connection: Connection,
   nodes: Node[],

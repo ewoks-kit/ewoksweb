@@ -1,19 +1,12 @@
-import { type Edge, type Node } from '@xyflow/react';
-
 import { postTask, putTask } from '../../api/tasks';
-import {
-  type LinkData,
-  type NodeData,
-  type Task,
-  type TaskType,
-} from '../../types';
+import { type Task, type TaskType } from '../../types';
 import { type TaskFields } from './models';
 
 export async function submitTaskFormData(
   formData: TaskFields,
   initial_task?: Task,
   editExisting?: boolean,
-) {
+): Promise<void> {
   const {
     task_type,
     required_input_names,
@@ -75,7 +68,7 @@ function parseTaskIO(
 } {
   // Task type specific behaviour as described in https://ewokscore.readthedocs.io/en/stable/definitions.html#task-implementation
   switch (taskType) {
-    case 'class': {
+    case 'class':
       return {
         ...(requiredInputs
           ? { required_input_names: requiredInputs.split(',') }
@@ -85,36 +78,30 @@ function parseTaskIO(
           : {}),
         ...(outputs ? { output_names: outputs.split(',') } : {}),
       };
-    }
 
-    case 'method': {
+    case 'method':
       return {
         required_input_names: ['_method'],
         output_names: ['return_value'],
       };
-    }
 
     case 'ppfmethod':
-    case 'ppfport': {
+    case 'ppfport':
       return { optional_input_names: ['_ppfdict'], output_names: ['_ppfdict'] };
-    }
 
-    case 'script': {
+    case 'script':
       return {
         required_input_names: ['_script'],
         output_names: ['return_value'],
       };
-    }
 
-    case 'notebook': {
+    case 'notebook':
       return {
         required_input_names: ['_notebook'],
         output_names: ['results', 'output_notebook'],
       };
-    }
 
-    default: {
+    default:
       throw new Error(`Unsupported task type ${taskType}`);
-    }
   }
 }

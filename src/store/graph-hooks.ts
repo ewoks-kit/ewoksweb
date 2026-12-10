@@ -8,11 +8,11 @@ import {
 
 import useWorkflowHistory from './useWorkflowHistory';
 
-export function useNodesIds() {
+export function useNodesIds(): string[] {
   return useNodesStore(useShallow((state) => [...state.nodeLookup.keys()]));
 }
 
-export function useNodesLength() {
+export function useNodesLength(): number {
   return useNodesStore((state) => state.nodes.length);
 }
 

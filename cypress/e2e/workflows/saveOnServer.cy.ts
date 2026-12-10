@@ -1,4 +1,17 @@
+import { type CyHttpMessages } from 'cypress/types/net-stubbing';
 import { nanoid } from 'nanoid';
+
+// Node positions are unreliable, so they are removed before comparing
+function withoutNodePositions(req: CyHttpMessages.IncomingHttpRequest) {
+  const body = req.body as { nodes: { uiProps: { position?: unknown } }[] };
+  return {
+    ...body,
+    nodes: body.nodes.map(({ uiProps, ...node }) => {
+      const { position, ...otherUiProps } = uiProps;
+      return { ...node, uiProps: otherUiProps };
+    }),
+  };
+}
 
 beforeEach(() => {
   cy.loadAppWithoutGraph();
@@ -117,10 +130,7 @@ it('saves a workflow with an empty skeleton node, and saves the workflow after p
   cy.get('.react-flow__node').should('have.length', 1);
 
   cy.intercept('POST', `api/**/workflows`, (req) => {
-    // Delete unreliable position property
-    delete req.body.nodes[0].uiProps.position;
-
-    expect(req.body).to.deep.equal({
+    expect(withoutNodePositions(req)).to.deep.equal({
       graph: {
         id,
       },
@@ -160,10 +170,7 @@ it('saves a workflow with an empty skeleton node, and saves the workflow after p
   cy.findByRole('checkbox', { name: 'With image' }).uncheck();
 
   cy.intercept('PUT', `api/**/workflow/${id}`, (req) => {
-    // Delete unreliable position property
-    delete req.body.nodes[0].uiProps.position;
-
-    expect(req.body).to.deep.equal({
+    expect(withoutNodePositions(req)).to.deep.equal({
       graph: {
         id,
       },
@@ -214,11 +221,7 @@ it('saves a workflow with a link, and saves the workflow after populating the li
   cy.get('.react-flow__edge').should('have.length', 1);
 
   cy.intercept('POST', `api/**/workflows`, (req) => {
-    // Delete unreliable position property
-    delete req.body.nodes[0].uiProps.position;
-    delete req.body.nodes[1].uiProps.position;
-
-    expect(req.body).to.deep.equal({
+    expect(withoutNodePositions(req)).to.deep.equal({
       graph: { id },
       nodes: [
         {
@@ -294,11 +297,7 @@ it('saves a workflow with a link, and saves the workflow after populating the li
   cy.findByLabelText('Cache inputs even if optional').check();
 
   cy.intercept('PUT', `api/**/workflow/${id}`, (req) => {
-    // Delete unreliable position property
-    delete req.body.nodes[0].uiProps.position;
-    delete req.body.nodes[1].uiProps.position;
-
-    expect(req.body).to.deep.equal({
+    expect(withoutNodePositions(req)).to.deep.equal({
       graph: { id },
       nodes: [
         {
@@ -392,6 +391,7 @@ it('saves default inputs with the correct type', () => {
   });
 
   cy.intercept('POST', 'api/**/workflows', (req) => {
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
     expect(req.body.nodes[0].default_inputs).to.deep.equal([
       { name: 'a', value: 175.67 },
       { name: 'b', value: '1' },
@@ -449,6 +449,7 @@ it('saves correctly the `required` field for a link', () => {
       name: /Save workflow to server/,
     }).click();
     cy.wait('@saveRequest').then((interception) => {
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
       expect(interception.request.body.links[0].required).to.equal(expected);
     });
     cy.waitForStableDOM();

@@ -1,4 +1,5 @@
 import { useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
+import { type AxiosResponse } from 'axios';
 
 import { type Task } from '../types';
 import { getTaskName } from '../utils';
@@ -18,22 +19,26 @@ const TEST_TASKS = new Set([
 ]);
 
 // Get '/tasks/descriptions'
-export async function fetchTaskDescriptions() {
+export async function fetchTaskDescriptions(): Promise<
+  AxiosResponse<TaskDescriptionsResponse>
+> {
   return client.get<TaskDescriptionsResponse>(`/tasks/descriptions`);
 }
 
 // Delete task
-export async function deleteTask(id: string) {
+export async function deleteTask(
+  id: string,
+): Promise<AxiosResponse<DeleteResponse>> {
   return client.delete<DeleteResponse>(`/task/${id}`);
 }
 
 // Post task
-export async function postTask(task: Task) {
+export async function postTask(task: Task): Promise<AxiosResponse<Task>> {
   return client.post<TaskResponse>(`/tasks`, task);
 }
 
 // Put task
-export function putTask(task: Task) {
+export function putTask(task: Task): Error | Promise<AxiosResponse<Task>> {
   if (!task.task_identifier) {
     return new Error('Task has no task-identifier');
   }
@@ -69,7 +74,7 @@ export function useTasks(): Task[] {
   );
 }
 
-export function useInvalidateTasks() {
+export function useInvalidateTasks(): () => Promise<void> {
   const queryClient = useQueryClient();
 
   return () => queryClient.invalidateQueries({ queryKey: [QueryKey.Tasks] });

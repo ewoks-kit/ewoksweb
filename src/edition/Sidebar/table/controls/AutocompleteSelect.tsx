@@ -42,8 +42,8 @@ function AutocompleteSelect(props: Props) {
         }}
         value={value}
         inputValue={value}
-        onChange={(e, val) => onChange(val)}
-        onInputChange={(e, val) => onChange(val)}
+        onChange={(_, val) => onChange(val)}
+        onInputChange={(_, val) => onChange(val)}
         renderInput={(params) => (
           <TextField
             variant="standard"

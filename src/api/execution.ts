@@ -25,7 +25,7 @@ async function getJobs(): Promise<Map<string, EwoksJob>> {
   return new Map(jobs.map((events) => [events[0].job_id, events]));
 }
 
-export function useExecutedJobs() {
+export function useExecutedJobs(): Map<string, EwoksJob> {
   const { data } = useSuspenseQuery({
     queryKey: [QueryKey.Jobs],
     queryFn: getJobs,
@@ -42,7 +42,7 @@ async function getQueues() {
   return data;
 }
 
-export function useQueues() {
+export function useQueues(): string[] | null {
   const { data } = useSuspenseQuery({
     queryKey: [QueryKey.Queues],
     queryFn: getQueues,

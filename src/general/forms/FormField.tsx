@@ -1,4 +1,4 @@
-import { type StandardTextFieldProps, TextField, Tooltip } from '@mui/material';
+import { type StandardTextFieldProps, TextField } from '@mui/material';
 
 import TooltipWrapper from './TooltipWrapper';
 

@@ -17,7 +17,7 @@ export function useLocationWithWarningPrompt(): [Path, typeof navigate] {
 
   const displayWarning = location === '/edit' && workflowHasChanges;
 
-  useEventListener(window, 'beforeunload', (event: BeforeUnloadEvent) => {
+  useEventListener(globalThis, 'beforeunload', (event: BeforeUnloadEvent) => {
     if (displayWarning) {
       event.preventDefault();
     }
@@ -31,7 +31,7 @@ export function useLocationWithWarningPrompt(): [Path, typeof navigate] {
         return;
       }
       // eslint-disable-next-line no-alert
-      const perfomNavigation = window.confirm(
+      const perfomNavigation = globalThis.confirm(
         'There are unsaved changes that will be lost when navigating to another page. Do you want to continue?',
       );
 
@@ -47,7 +47,7 @@ export function useCloneNode() {
   const nodesIds = useNodesIds();
   const setNodeData = useNodeDataStore((state) => state.setNodeData);
 
-  return (id: string) => {
+  return (id: string): void => {
     const nodeData = getNodeData(id);
     assertNodeDataDefined(nodeData, id);
     const { task_props } = nodeData;
@@ -76,7 +76,7 @@ export function useCssColors(
 
   // https://reactjs.org/docs/hooks-faq.html#how-can-i-measure-a-dom-node
   const refCallback: RefCallback<HTMLElement> = useCallback(
-    (elem) => setStyles(elem ? window.getComputedStyle(elem) : undefined),
+    (elem) => setStyles(elem ? globalThis.getComputedStyle(elem) : undefined),
     [],
   );
 

@@ -8,21 +8,8 @@ const config = defineConfig([
   ...createConfig(opts),
   {
     rules: {
-      complexity: 'off',
-      'func-style': 'off',
-      'no-param-reassign': 'off',
-      'regexp/no-dupe-characters-character-class': 'off',
-      'regexp/sort-character-class-elements': 'off',
-      'unicorn/prefer-global-this': 'off',
-      'unicorn/switch-case-braces': 'off',
-      '@typescript-eslint/ban-ts-comment': 'off',
-      '@typescript-eslint/explicit-module-boundary-types': 'off',
-      '@typescript-eslint/method-signature-style': 'off',
       '@typescript-eslint/no-floating-promises': 'off',
       '@typescript-eslint/no-misused-promises': 'off',
-      '@typescript-eslint/no-namespace': 'off',
-      '@typescript-eslint/no-unsafe-member-access': 'off',
-      '@typescript-eslint/no-unused-vars': 'off',
       '@typescript-eslint/promise-function-async': 'off',
       // Too opinionated rules
       'unicorn/consistent-conditional-object-spread': 'off',

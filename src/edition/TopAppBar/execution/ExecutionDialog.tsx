@@ -16,6 +16,7 @@ import { useSaveWorkflow } from '../../../general/hooks';
 import useSnackbarStore from '../../../store/useSnackbarStore';
 import useWorkflowStore from '../../../store/useWorkflowStore';
 import SuspenseBoundary from '../../../suspense/SuspenseBoundary';
+import { type NavigationState } from '../../../types';
 import { textForError } from '../../../utils';
 import AddEntryRow from '../../Sidebar/table/controls/AddEntryRow';
 import { type EngineDropdownOption } from '../models';
@@ -62,7 +63,9 @@ export default function ExecutionDialog(props: Props) {
     }
     try {
       execute(workflowId, [...inputRows.values()], engine, queue);
-      navigate('/monitor', { state: { workflow: workflowId } });
+      navigate<NavigationState>('/monitor', {
+        state: { workflow: workflowId },
+      });
     } catch (executeError) {
       showErrorMsg(textForError(executeError, 'Error in executing workflow.'));
     }

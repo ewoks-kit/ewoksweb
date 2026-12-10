@@ -15,6 +15,11 @@ import {
   type RowValue,
 } from '../types';
 import { DEFAULT_LINK_VALUES } from './defaultValues';
+import {
+  type CommonNodeUiProps,
+  type LinkCommonProps,
+  type LinkUiProps,
+} from './models';
 import { isMarkerType } from './typeGuards';
 
 export function createDataMappingData(pair: EwoksDataMapping): DataMapping {
@@ -44,7 +49,9 @@ export function notUndefinedValue<T>(
   return undefined;
 }
 
-export function calcCommonNodeUiProps(uiProps: EwoksIONodeUiProps) {
+export function calcCommonNodeUiProps(
+  uiProps: EwoksIONodeUiProps,
+): CommonNodeUiProps {
   return {
     ...notUndefinedValue(uiProps.withImage, 'withImage'),
     ...(uiProps.borderColor && { borderColor: uiProps.borderColor }),
@@ -54,7 +61,7 @@ export function calcCommonNodeUiProps(uiProps: EwoksIONodeUiProps) {
 export function calcLinkUiProps(
   uiProps: EwoksIONodeUiProps | undefined,
   linkAttr?: EwoksIOLinkAttributes,
-) {
+): LinkUiProps {
   return {
     ...(linkAttr?.label && { label: linkAttr.label }),
     ...(linkAttr?.comment && { comment: linkAttr.comment }),
@@ -68,7 +75,9 @@ export function calcLinkUiProps(
   };
 }
 
-export function calcLinkCommonProps(linkAttr: EwoksIOLinkAttributes) {
+export function calcLinkCommonProps(
+  linkAttr: EwoksIOLinkAttributes,
+): LinkCommonProps {
   return {
     ...(linkAttr.conditions &&
       linkAttr.conditions.length > 0 && {
