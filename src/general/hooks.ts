@@ -13,8 +13,9 @@ import useWorkflowHistory from '../store/useWorkflowHistory';
 import useWorkflowStore from '../store/useWorkflowStore';
 import { WorkflowSource } from '../types';
 import { getEdgesData, getNodesData, toEwoksWorkflow } from '../utils';
+import { type SaveWorkflowState } from './models';
 
-export function useSaveWorkflow() {
+export function useSaveWorkflow(): SaveWorkflowState {
   const displayedWorkflowInfo = useWorkflowStore((state) => state.workflowInfo);
   const rfInstance = useReactFlow();
   const workflowIds = useWorkflowIds();
@@ -87,7 +88,7 @@ export function useSaveWorkflow() {
 export function useUpdateEdge() {
   const { setEdges, getEdges } = useReactFlow();
 
-  return (newEdge: Edge) => {
+  return (newEdge: Edge): void => {
     const newEdges = [
       ...getEdges().filter((edge) => edge.id !== newEdge.id),
       newEdge,

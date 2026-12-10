@@ -204,7 +204,7 @@ function tryJSONparse(str: string): unknown {
 }
 
 export function loadGraphFromFile(onGraphLoad: (graph: Workflow) => void) {
-  return async (file: File) => {
+  return async (file: File): Promise<void> => {
     const { showErrorMsg } = useSnackbarStore.getState();
 
     let text: string;

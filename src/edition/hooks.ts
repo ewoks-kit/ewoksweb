@@ -47,7 +47,7 @@ export function useCloneNode() {
   const nodesIds = useNodesIds();
   const setNodeData = useNodeDataStore((state) => state.setNodeData);
 
-  return (id: string) => {
+  return (id: string): void => {
     const nodeData = getNodeData(id);
     assertNodeDataDefined(nodeData, id);
     const { task_props } = nodeData;

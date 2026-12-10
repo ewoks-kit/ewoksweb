@@ -6,7 +6,7 @@ export async function submitTaskFormData(
   formData: TaskFields,
   initial_task?: Task,
   editExisting?: boolean,
-) {
+): Promise<void> {
   const {
     task_type,
     required_input_names,

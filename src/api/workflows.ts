@@ -1,10 +1,13 @@
 import {
   useQuery,
   useQueryClient,
+  type UseQueryResult,
   useSuspenseQuery,
 } from '@tanstack/react-query';
+import { type AxiosResponse } from 'axios';
 
 import { type Workflow } from '../ewoksTypes';
+import { type WorkflowDescription } from '../types';
 import { assertDefined } from '../utils/typeGuards';
 import { client } from './client';
 import {
@@ -23,34 +26,40 @@ async function fetchWorkflowDescriptions() {
   return response.data.items.filter((w) => !!w.id);
 }
 
-export async function fetchWorkflow(id: string) {
+export async function fetchWorkflow(id: string): Promise<WorkflowResponse> {
   const { data } = await client.get<WorkflowResponse>(`/workflow/${id}`);
   return data;
 }
 
-export async function postWorkflow(workflow: Workflow) {
+export async function postWorkflow(
+  workflow: Workflow,
+): Promise<AxiosResponse<WorkflowResponse>> {
   return client.post<WorkflowResponse>(`/workflows`, workflow);
 }
 
-export async function putWorkflow(workflow: Workflow) {
+export async function putWorkflow(
+  workflow: Workflow,
+): Promise<AxiosResponse<WorkflowResponse>> {
   return client.put<WorkflowResponse>(
     `/workflow/${workflow.graph.id}`,
     workflow,
   );
 }
 
-export async function deleteWorkflow(id: string) {
+export async function deleteWorkflow(
+  id: string,
+): Promise<AxiosResponse<DeleteResponse>> {
   return client.delete<DeleteResponse>(`/workflow/${id}`);
 }
 
 export async function executeWorkflow(
   workflowId: string,
   params?: ExecutionParams,
-) {
+): Promise<AxiosResponse<ExecuteWorkflowResponse>> {
   return client.post<ExecuteWorkflowResponse>(`/execute/${workflowId}`, params);
 }
 
-export function useWorkflow(id: string | undefined) {
+export function useWorkflow(id: string | undefined): WorkflowResponse | null {
   const { data } = useSuspenseQuery({
     queryKey: [QueryKey.Workflow, id],
     queryFn: () => {
@@ -61,7 +70,9 @@ export function useWorkflow(id: string | undefined) {
   return data;
 }
 
-export function useWorkflowDescriptionsDLE() {
+export function useWorkflowDescriptionsDLE(): UseQueryResult<
+  WorkflowDescription[]
+> {
   return useQuery({
     queryKey: [QueryKey.WorkflowDescriptions],
     queryFn: fetchWorkflowDescriptions,
@@ -82,7 +93,7 @@ export function useWorkflowIds(): Set<string> {
   return new Set(workflowDescriptions.map((d) => d.id));
 }
 
-export function useInvalidateWorkflowDescriptions() {
+export function useInvalidateWorkflowDescriptions(): () => Promise<void> {
   const queryClient = useQueryClient();
   return () =>
     queryClient.invalidateQueries({
@@ -92,7 +103,7 @@ export function useInvalidateWorkflowDescriptions() {
 
 export function useInvalidateWorkflow() {
   const queryClient = useQueryClient();
-  return (workflowId: string) => {
+  return (workflowId: string): void => {
     queryClient.invalidateQueries({
       queryKey: [QueryKey.Workflow, workflowId],
     });

@@ -1,7 +1,7 @@
 import { type RFMarkerEnd } from '../../../types';
 import { DEFAULT_LINK_VALUES } from '../../../utils/defaultValues';
 import { convertRFMarkerEndToEwoks } from '../../../utils/utils';
-import { type MarkerEndOption } from './models';
+import { type MarkerEndOption, type RFEdgeStyle } from './models';
 
 export function markerEndOptionToRF(option: MarkerEndOption): RFMarkerEnd {
   if (option === 'none') {
@@ -18,7 +18,7 @@ export function rfMarkerEndToOption(markerEnd: RFMarkerEnd): MarkerEndOption {
   );
 }
 
-export function colorToRFEdgeStyle(color: string | undefined) {
+export function colorToRFEdgeStyle(color: string | undefined): RFEdgeStyle {
   return {
     style: { stroke: color },
     labelStyle: { fill: color },

@@ -15,7 +15,7 @@ export async function execute(
   inputsRows: ExecutionInputTableRow[],
   engineOption: EngineDropdownOption,
   queue: string,
-) {
+): Promise<void> {
   const inputs = inputsRows
     .filter(hasDefinedProperties)
     .map(({ name, value, target }) => {

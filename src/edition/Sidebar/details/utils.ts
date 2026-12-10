@@ -1,6 +1,8 @@
 import { type Condition, type DataMapping } from '../../../types';
 
-export function mappingToLabel(dataMapping: DataMapping[] | undefined) {
+export function mappingToLabel(
+  dataMapping: DataMapping[] | undefined,
+): string | undefined {
   if (!dataMapping || dataMapping.length === 0) {
     return undefined;
   }
@@ -10,7 +12,9 @@ export function mappingToLabel(dataMapping: DataMapping[] | undefined) {
     .join(', ');
 }
 
-export function conditionsToLabel(conditions: Condition[] | undefined) {
+export function conditionsToLabel(
+  conditions: Condition[] | undefined,
+): string | undefined {
   if (!conditions || conditions.length === 0) {
     return undefined;
   }
