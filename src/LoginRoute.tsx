@@ -1,10 +1,12 @@
 import { useMutation } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
-import { Redirect, useSearchParams } from 'wouter';
+import { Redirect } from 'wouter';
+import { useHistoryState } from 'wouter/use-browser-location';
 
 import { login } from './api/auth';
 import styles from './LoginRoute.module.css';
 import useAuthStore from './store/useAuthStore';
+import { type LoginState } from './types';
 
 interface LoginFormValues {
   username: string;
@@ -14,7 +16,7 @@ interface LoginFormValues {
 function LoginRoute() {
   const token = useAuthStore((st) => st.token);
   const setToken = useAuthStore((st) => st.setToken);
-  const [searchParams] = useSearchParams();
+  const state = useHistoryState<LoginState | undefined>();
 
   const {
     register,
@@ -35,7 +37,7 @@ function LoginRoute() {
   });
 
   if (token) {
-    const next = searchParams.get('next');
+    const next = state?.next;
     // Only allow in-app redirects
     return <Redirect to={next?.startsWith('/') ? next : '/'} replace />;
   }

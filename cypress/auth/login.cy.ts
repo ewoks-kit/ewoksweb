@@ -10,7 +10,6 @@ beforeEach(() => {
 
 it('redirects to the login page when not signed in', () => {
   cy.location('pathname').should('eq', '/login');
-  cy.location('search').should('eq', '?next=%2Fedit');
   cy.findByRole('heading', { name: 'Sign in' }).should('be.visible');
   cy.get('.react-flow').should('not.exist');
 });
@@ -36,4 +35,16 @@ it('stays signed in after a reload', () => {
   cy.reload();
   cy.location('pathname').should('eq', '/edit');
   cy.get('.react-flow').should('be.visible');
+});
+
+it('redirects to the requested workflow after sign in', () => {
+  cy.visit('http://localhost:3000/edit?workflow=tutorial_Graph');
+  cy.location('pathname').should('eq', '/login');
+
+  signIn('alice', 'wonderland');
+
+  cy.location('pathname').should('eq', '/edit');
+  cy.location('search').should('eq', '?workflow=tutorial_Graph');
+  cy.get('.react-flow').should('be.visible');
+  cy.hasNavBarLabel('tutorial_Graph');
 });
