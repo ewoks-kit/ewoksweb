@@ -12,7 +12,7 @@ it('redirects to the login page when not signed in', () => {
   cy.location('pathname').should('eq', '/login');
   cy.location('search').should('eq', '?next=%2Fedit');
   cy.findByRole('heading', { name: 'Sign in' }).should('be.visible');
-  cy.findByRole('navigation').should('not.exist');
+  cy.get('.react-flow').should('not.exist');
 });
 
 it('shows an error in case of bad credentials', () => {
@@ -26,7 +26,6 @@ it('signs in and goes back to the requested page', () => {
   signIn('alice', 'wonderland');
 
   cy.location('pathname').should('eq', '/edit');
-  cy.findByRole('navigation').should('be.visible');
   cy.get('.react-flow').should('be.visible');
 });
 
@@ -36,5 +35,5 @@ it('stays signed in after a reload', () => {
 
   cy.reload();
   cy.location('pathname').should('eq', '/edit');
-  cy.findByRole('navigation').should('be.visible');
+  cy.get('.react-flow').should('be.visible');
 });

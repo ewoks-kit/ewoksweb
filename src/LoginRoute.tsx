@@ -3,7 +3,6 @@ import { useForm } from 'react-hook-form';
 import { Redirect, useSearchParams } from 'wouter';
 
 import { login } from './api/auth';
-import { isSignedIn } from './config';
 import styles from './LoginRoute.module.css';
 import useAuthStore from './store/useAuthStore';
 
@@ -35,7 +34,7 @@ function LoginRoute() {
     },
   });
 
-  if (isSignedIn(token)) {
+  if (token) {
     const next = searchParams.get('next');
     // Only allow in-app redirects
     return <Redirect to={next?.startsWith('/') ? next : '/'} replace />;
