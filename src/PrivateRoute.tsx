@@ -1,8 +1,9 @@
 import { type PropsWithChildren } from 'react';
-import { Redirect, Route, useLocation } from 'wouter';
+import { Redirect, Route, useLocation, useSearch } from 'wouter';
 
 import { authEnabled } from './config';
 import useAuthStore from './store/useAuthStore';
+import { type LoginState } from './types';
 
 interface Props extends PropsWithChildren {
   path: string;
@@ -13,12 +14,15 @@ function PrivateRoute(props: Props) {
 
   const token = useAuthStore((st) => st.token);
   const [location] = useLocation();
+  const search = useSearch();
 
   const needsLogin = authEnabled && !token;
 
   if (needsLogin) {
-    const next = encodeURIComponent(location);
-    return <Redirect to={`/login?next=${next}`} replace />;
+    const state: LoginState = {
+      next: search ? `${location}?${search}` : location,
+    };
+    return <Redirect to="/login" state={state} replace />;
   }
   return <Route path={path}>{children}</Route>;
 }

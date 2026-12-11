@@ -200,3 +200,7 @@ export type RFMarkerEnd = Edge['markerEnd'];
 export interface NavigationState {
   workflow: string;
 }
+
+export interface LoginState {
+  next?: string;
+}
