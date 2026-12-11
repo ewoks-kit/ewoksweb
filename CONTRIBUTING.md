@@ -29,6 +29,11 @@ different version of the `ewoksserver` API. Ex:
 - `/api/v1`: requests the latest v1.x version
 - `/api/v1.0.0`: requests a specific version (`1.0.0` in this case)
 
+The env variable `VITE_SERVER_AUTH_ENABLED` must match the `enabled` field of
+the `AUTH` setting of `ewoksserver`. It defaults to `false` (no login page). Set
+it to `true` when the server runs with authentication enabled. It is read at
+build time.
+
 ## Cypress tests
 
 To run Cypress tests, the `ewoksweb` instance must be running (`pnpm start`) and
@@ -45,6 +50,18 @@ Cypress tests can then be run with
 pnpm cypress # in interactive GUI mode
 # OR
 pnpm cypress:run # to run all specs in CLI
+```
+
+### Authentication
+
+The tests in `cypress/auth` need authentication to be enabled. Start
+`ewoksserver` with the authentication test configuration and `ewoksweb` with the
+matching flag:
+
+```bash
+ewoks-server --config pysrc/ewoksweb/tests/resources/config_auth.py
+pnpm start:auth
+pnpm cypress:run:auth
 ```
 
 ## Build

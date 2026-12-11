@@ -3,11 +3,14 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Redirect, Route, Router, Switch } from 'wouter';
 
 import { apiSuffix, baseUrl } from './api/client';
+import { authEnabled } from './config';
 import { useLocationWithWarningPrompt } from './edition/hooks';
 import EditRoute from './EditRoute';
 import SimpleSnackbar from './general/Snackbar';
+import LoginRoute from './LoginRoute';
 import MonitorRoute from './MonitorRoute';
 import NavBar from './navbar/NavBar';
+import PrivateRoute from './PrivateRoute';
 import SocketClientProvider from './SocketClientProvider';
 
 const queryClient = new QueryClient();
@@ -24,12 +27,17 @@ export default function App() {
           <CssBaseline />
           <NavBar />
           <Switch>
-            <Route path="/edit">
+            {authEnabled && (
+              <Route path="/login">
+                <LoginRoute />
+              </Route>
+            )}
+            <PrivateRoute path="/edit">
               <EditRoute />
-            </Route>
-            <Route path="/monitor">
+            </PrivateRoute>
+            <PrivateRoute path="/monitor">
               <MonitorRoute />
-            </Route>
+            </PrivateRoute>
             <Route>
               <Redirect to="/edit" replace />
             </Route>

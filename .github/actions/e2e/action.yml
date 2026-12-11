@@ -1,0 +1,50 @@
+name: End-to-end tests
+description: Build ewoksweb, start the servers and run the Cypress tests
+inputs:
+  auth:
+    description: Test against a server with authentication enabled
+    default: 'false'
+runs:
+  using: 'composite'
+  steps:
+    - name: Build 📦
+      run: pnpm build
+      shell: bash
+      env:
+        VITE_SERVER_AUTH_ENABLED: ${{ inputs.auth }}
+
+    - name: Set up Python 🕹️
+      id: setup-python
+      uses: actions/setup-python@v6
+      with:
+        python-version-file: '.python-version'
+
+    - name: Install API server ⚙️
+      run: |
+        python --version
+        python -m pip install --upgrade pip setuptools
+        python -m pip install --pre -e .
+      shell: bash
+
+    - name: Start API server ⚡️
+      run: ewoksweb --config "./pysrc/ewoksweb/tests/resources/$CONFIG" $SERVER_ARGS --port=8000 > api.log 2>&1 & pnpm wait-on http://127.0.0.1:8000 -t 1m
+      shell: bash
+      env:
+        CONFIG: ${{ inputs.auth == 'true' && 'config_auth.py' || 'config.py' }}
+        SERVER_ARGS: ${{ inputs.auth == 'true' && '--without-events' || '' }}
+
+    - name: Start Vite preview ⚡️
+      run: pnpm preview --host 127.0.0.1 --port=3000 > preview.log 2>&1 & pnpm wait-on http://127.0.0.1:3000 -t 1m
+      shell: bash
+
+    - name: Show logs
+      run: |
+        cat api.log
+        cat preview.log
+      shell: bash
+
+    - name: Run end-to-end tests
+      run: pnpm "$CYPRESS_SCRIPT"
+      shell: bash
+      env:
+        CYPRESS_SCRIPT: ${{ inputs.auth == 'true' && 'cypress:run:auth' || 'cypress:run' }}

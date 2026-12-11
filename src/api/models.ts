@@ -82,3 +82,7 @@ interface SubmitArguments {
 }
 
 export type Engine = null | 'dask' | 'ppf';
+
+export interface LoginResponse {
+  access_token: string;
+}

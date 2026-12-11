@@ -4,11 +4,14 @@ import {
   type PropsWithChildren,
   useContext,
   useEffect,
+  useState,
 } from 'react';
 import { io, type Socket } from 'socket.io-client';
 
 import { type EwoksJob, QueryKey } from './api/models';
+import { authEnabled } from './config';
 import { type EwoksEvent } from './ewoksTypes';
+import useAuthStore from './store/useAuthStore';
 
 export const SocketClientContext = createContext({} as Socket);
 SocketClientContext.displayName = 'SocketClientContext';
@@ -24,11 +27,19 @@ interface Props {
 
 function SocketClientProvider(props: PropsWithChildren<Props>) {
   const { children, baseUrl, apiSuffix } = props;
-  const socket = io(baseUrl, { path: `${apiSuffix}/socket.io` });
+  const token = useAuthStore((store) => store.token);
+
+  const [socket, setSocket] = useState<Socket>();
+
   const queryClient = useQueryClient();
 
   useEffect(() => {
-    socket.on('Executing', (e: EwoksEvent) => {
+    const initSocket = io(baseUrl, {
+      path: `${apiSuffix}/socket.io`,
+      auth: authEnabled ? { token } : undefined,
+    });
+
+    initSocket.on('Executing', (e: EwoksEvent) => {
       queryClient.setQueryData<Map<string, EwoksJob>>(
         [QueryKey.Jobs],
         (oldJobs = new Map<string, EwoksJob>()) => {
@@ -38,11 +49,17 @@ function SocketClientProvider(props: PropsWithChildren<Props>) {
       );
     });
 
+    setSocket(initSocket);
+
     return () => {
-      socket.off('Executing');
-      socket.close();
+      initSocket.off('Executing');
+      initSocket.close();
     };
-  }, [socket, queryClient]);
+  }, [apiSuffix, baseUrl, token, queryClient]);
+
+  if (!socket) {
+    return null;
+  }
 
   return <SocketClientContext value={socket}>{children}</SocketClientContext>;
 }

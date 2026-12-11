@@ -1,6 +1,8 @@
 import { Link, useSearchParams } from 'wouter';
 import { useHistoryState } from 'wouter/use-browser-location';
 
+import { authEnabled } from '../config';
+import useAuthStore from '../store/useAuthStore';
 import useWorkflowStore from '../store/useWorkflowStore';
 import { type NavigationState } from '../types';
 import { isString } from '../utils/typeGuards';
@@ -17,6 +19,10 @@ function NavBar() {
 
   const workflow = state?.workflow || searchParams.get('workflow');
 
+  const token = useAuthStore((store) => store.token);
+  // Hide the links for unauthenticated users if auth is enabled
+  const displayLinks = !(authEnabled && !token);
+
   return (
     <div
       className={styles.navbar}
@@ -26,15 +32,22 @@ function NavBar() {
         <div className={styles.title}>
           <Link to="/">EwoksWeb</Link>
         </div>
-        <NavLink
-          href="/edit"
-          searchParams={isString(workflow) ? { workflow } : {}}
-        >
-          Edit
-        </NavLink>
-        <NavLink href="/monitor" state={{ workflow: displayedWorkflowInfo.id }}>
-          Monitor
-        </NavLink>
+        {displayLinks && (
+          <>
+            <NavLink
+              href="/edit"
+              searchParams={isString(workflow) ? { workflow } : {}}
+            >
+              Edit
+            </NavLink>
+            <NavLink
+              href="/monitor"
+              state={{ workflow: displayedWorkflowInfo.id }}
+            >
+              Monitor
+            </NavLink>
+          </>
+        )}
       </nav>
     </div>
   );
