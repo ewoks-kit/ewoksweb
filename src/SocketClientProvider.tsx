@@ -4,12 +4,12 @@ import {
   type PropsWithChildren,
   useContext,
   useEffect,
-  useMemo,
+  useState,
 } from 'react';
 import { io, type Socket } from 'socket.io-client';
 
 import { type EwoksJob, QueryKey } from './api/models';
-import { authEnabled, isSignedIn } from './config';
+import { authEnabled } from './config';
 import { type EwoksEvent } from './ewoksTypes';
 import useAuthStore from './store/useAuthStore';
 
@@ -29,24 +29,17 @@ function SocketClientProvider(props: PropsWithChildren<Props>) {
   const { children, baseUrl, apiSuffix } = props;
   const token = useAuthStore((store) => store.token);
 
-  // One socket per token, so a new login reconnects with the new credentials
-  const socket = useMemo(
-    () =>
-      io(baseUrl, {
-        path: `${apiSuffix}/socket.io`,
-        auth: authEnabled ? { token } : undefined,
-        autoConnect: false,
-      }),
-    [baseUrl, apiSuffix, token],
-  );
+  const [socket, setSocket] = useState<Socket>();
+
   const queryClient = useQueryClient();
 
   useEffect(() => {
-    if (isSignedIn(token)) {
-      socket.connect();
-    }
+    const initSocket = io(baseUrl, {
+      path: `${apiSuffix}/socket.io`,
+      auth: authEnabled ? { token } : undefined,
+    });
 
-    socket.on('Executing', (e: EwoksEvent) => {
+    initSocket.on('Executing', (e: EwoksEvent) => {
       queryClient.setQueryData<Map<string, EwoksJob>>(
         [QueryKey.Jobs],
         (oldJobs = new Map<string, EwoksJob>()) => {
@@ -56,11 +49,17 @@ function SocketClientProvider(props: PropsWithChildren<Props>) {
       );
     });
 
+    setSocket(initSocket);
+
     return () => {
-      socket.off('Executing');
-      socket.close();
+      initSocket.off('Executing');
+      initSocket.close();
     };
-  }, [socket, token, queryClient]);
+  }, [apiSuffix, baseUrl, token, queryClient]);
+
+  if (!socket) {
+    return null;
+  }
 
   return <SocketClientContext value={socket}>{children}</SocketClientContext>;
 }

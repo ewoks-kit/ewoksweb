@@ -15,8 +15,7 @@ export async function login(
   try {
     const { data } = await client.post<LoginResponse>(
       '/token',
-      { username, password },
-      { headers: { 'Content-Type': 'application/x-www-form-urlencoded' } },
+      new URLSearchParams({ username, password }),
     );
     return data.access_token;
   } catch (error) {

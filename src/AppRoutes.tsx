@@ -1,35 +1,34 @@
-import { Redirect, Route, Switch, useLocation } from 'wouter';
+import { Redirect, Route, Switch } from 'wouter';
 
-import { isSignedIn } from './config';
+import { authEnabled } from './config';
 import EditRoute from './EditRoute';
 import LoginRoute from './LoginRoute';
 import MonitorRoute from './MonitorRoute';
 import NavBar from './navbar/NavBar';
+import PrivateRoute from './PrivateRoute';
 import useAuthStore from './store/useAuthStore';
 
 export default function AppRoutes() {
-  const token = useAuthStore((st) => st.token);
-  const signedIn = isSignedIn(token);
-  const [location] = useLocation();
+  const token = useAuthStore((store) => store.token);
 
-  if (!signedIn && location !== '/login') {
-    const next = encodeURIComponent(location);
-    return <Redirect to={`/login?next=${next}`} replace />;
-  }
+  // Hide the navbar for unauthenticated users
+  const displayNavBar = !(authEnabled && !token);
 
   return (
     <>
-      {signedIn && <NavBar />}
+      {displayNavBar && <NavBar />}
       <Switch>
-        <Route path="/login">
-          <LoginRoute />
-        </Route>
-        <Route path="/edit">
+        {authEnabled && (
+          <Route path="/login">
+            <LoginRoute />
+          </Route>
+        )}
+        <PrivateRoute path="/edit">
           <EditRoute />
-        </Route>
-        <Route path="/monitor">
+        </PrivateRoute>
+        <PrivateRoute path="/monitor">
           <MonitorRoute />
-        </Route>
+        </PrivateRoute>
         <Route>
           <Redirect to="/edit" replace />
         </Route>
