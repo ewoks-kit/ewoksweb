@@ -52,6 +52,18 @@ pnpm cypress # in interactive GUI mode
 pnpm cypress:run # to run all specs in CLI
 ```
 
+### Authentication
+
+The tests in `cypress/auth` need authentication to be enabled. Start
+`ewoksserver` with the authentication test configuration and `ewoksweb` with the
+matching flag:
+
+```bash
+ewoks-server --config pysrc/ewoksweb/tests/resources/config_auth.py
+pnpm start:auth
+pnpm cypress:run:auth
+```
+
 ## Build
 
 Building the `ewoksweb` python package

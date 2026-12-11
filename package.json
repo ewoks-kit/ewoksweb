@@ -23,7 +23,9 @@
     "lint:prettier": "prettier . --cache --check",
     "analyze": "npx source-map-explorer 'build/static/js/*.js'",
     "cypress": "cypress open --e2e --browser firefox",
-    "cypress:run": "cypress run --e2e"
+    "cypress:run": "cypress run --e2e",
+    "start:auth": "VITE_SERVER_AUTH_ENABLED=true vite",
+    "cypress:run:auth": "cypress run --e2e --config-file cypress.auth.config.ts"
   },
   "dependencies": {
     "@emotion/react": "11.14.0",
