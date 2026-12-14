@@ -43,20 +43,20 @@ export default function ExecutionDialog(props: Props) {
   const [_, navigate] = useLocation();
 
   async function handleSaveExecute() {
+    const { workflowInfo } = useWorkflowStore.getState();
+    const { id: workflowId } = workflowInfo;
     try {
       const success = await handleSave();
 
       if (success) {
-        await handleExecute();
+        await handleExecute(workflowId);
       }
     } catch (saveError) {
       showErrorMsg(textForError(saveError, commonStrings.savingError));
     }
   }
 
-  async function handleExecute() {
-    const { workflowInfo } = useWorkflowStore.getState();
-    const { id: workflowId } = workflowInfo;
+  async function handleExecute(workflowId: string) {
     if (!workflowId) {
       showWarningMsg('Please open a workflow in the canvas to execute');
       return;
@@ -77,8 +77,8 @@ export default function ExecutionDialog(props: Props) {
         <GraphFormDialog
           isOpen={isDialogOpen}
           onClose={() => setDialogOpen(false)}
-          onSuccess={() => {
-            void handleExecute();
+          onSuccess={(workflowId: string) => {
+            void handleExecute(workflowId);
           }}
         />
       </SuspenseBoundary>
