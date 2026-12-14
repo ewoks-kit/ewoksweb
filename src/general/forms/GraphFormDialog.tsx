@@ -30,7 +30,7 @@ import FormField from './FormField';
 interface Props {
   isOpen: boolean;
   onClose: () => void;
-  onSuccess?: () => void;
+  onSuccess?: (workflowId: string) => void;
 }
 
 export default function GraphFormDialog(props: Props) {
@@ -77,7 +77,7 @@ export default function GraphFormDialog(props: Props) {
       // eslint-disable-next-line @eslint-react/dom-no-flush-sync
       flushSync(() => resetWorkflowHistory());
       setSearchParams({ workflow: name });
-      onSuccess?.();
+      onSuccess?.(name);
     } catch (error) {
       showErrorMsg(textForError(error, commonStrings.savingError));
     }
