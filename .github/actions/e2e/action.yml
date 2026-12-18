@@ -10,8 +10,6 @@ runs:
     - name: Build 📦
       run: pnpm build
       shell: bash
-      env:
-        VITE_EWOKSSERVER_AUTH_ENABLED: ${{ inputs.auth }}
 
     - name: Set up Python 🕹️
       id: setup-python

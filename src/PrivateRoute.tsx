@@ -1,7 +1,7 @@
 import { type PropsWithChildren } from 'react';
 import { Redirect, Route, useLocation, useSearch } from 'wouter';
 
-import { authEnabled } from './config';
+import { useAuthEnabled } from './AuthStatusProvider';
 import useAuthStore from './store/useAuthStore';
 import { type LoginState } from './types';
 
@@ -12,6 +12,7 @@ interface Props extends PropsWithChildren {
 function PrivateRoute(props: Props) {
   const { path, children } = props;
 
+  const authEnabled = useAuthEnabled();
   const token = useAuthStore((st) => st.token);
   const [location] = useLocation();
   const search = useSearch();
