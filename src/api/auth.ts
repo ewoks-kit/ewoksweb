@@ -1,12 +1,28 @@
+import { useSuspenseQuery } from '@tanstack/react-query';
 import axios, { HttpStatusCode, isAxiosError } from 'axios';
 
-import { type LoginResponse } from './models';
+import { type LoginResponse, QueryKey, type StatusResponse } from './models';
 
 export const baseUrl = import.meta.env.VITE_SERVER_URL as string;
 
 export const client = axios.create({
   baseURL: `${baseUrl.endsWith('/') ? baseUrl.slice(0, -1) : baseUrl}/api`,
 });
+
+async function fetchStatus(): Promise<StatusResponse> {
+  const { data } = await client.get<StatusResponse>('/status');
+  return data;
+}
+
+export function useStatus(): StatusResponse {
+  const { data } = useSuspenseQuery({
+    queryKey: [QueryKey.Status],
+    queryFn: fetchStatus,
+    staleTime: Infinity,
+  });
+
+  return data;
+}
 
 export async function login(
   username: string,

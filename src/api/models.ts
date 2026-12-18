@@ -53,6 +53,7 @@ export enum QueryKey {
   Icons = 'icons',
   Tasks = 'tasks',
   Queues = 'queues',
+  Status = 'status',
   Workflow = 'workflow',
   WorkflowDescriptions = 'workflows',
 }
@@ -82,6 +83,10 @@ interface SubmitArguments {
 }
 
 export type Engine = null | 'dask' | 'ppf';
+
+export interface StatusResponse {
+  auth_enabled: boolean;
+}
 
 export interface LoginResponse {
   access_token: string;

@@ -1,7 +1,7 @@
 import { Link, useSearchParams } from 'wouter';
 import { useHistoryState } from 'wouter/use-browser-location';
 
-import { authEnabled } from '../config';
+import { useAuthEnabled } from '../AuthStatusProvider';
 import useAuthStore from '../store/useAuthStore';
 import useWorkflowStore from '../store/useWorkflowStore';
 import { type NavigationState } from '../types';
@@ -19,6 +19,7 @@ function NavBar() {
 
   const workflow = state?.workflow || searchParams.get('workflow');
 
+  const authEnabled = useAuthEnabled();
   const token = useAuthStore((store) => store.token);
   // Hide the links for unauthenticated users if auth is enabled
   const displayLinks = !(authEnabled && !token);

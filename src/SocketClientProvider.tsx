@@ -9,7 +9,7 @@ import {
 import { io, type Socket } from 'socket.io-client';
 
 import { type EwoksJob, QueryKey } from './api/models';
-import { authEnabled } from './config';
+import { useAuthEnabled } from './AuthStatusProvider';
 import { type EwoksEvent } from './ewoksTypes';
 import useAuthStore from './store/useAuthStore';
 
@@ -27,6 +27,7 @@ interface Props {
 
 function SocketClientProvider(props: PropsWithChildren<Props>) {
   const { children, baseUrl, apiSuffix } = props;
+  const authEnabled = useAuthEnabled();
   const token = useAuthStore((store) => store.token);
 
   const [socket, setSocket] = useState<Socket>();
@@ -55,7 +56,7 @@ function SocketClientProvider(props: PropsWithChildren<Props>) {
       initSocket.off('Executing');
       initSocket.close();
     };
-  }, [apiSuffix, baseUrl, token, queryClient]);
+  }, [apiSuffix, baseUrl, authEnabled, token, queryClient]);
 
   if (!socket) {
     return null;
